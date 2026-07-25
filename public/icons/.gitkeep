@@ -1,0 +1,3 @@
+# Reserved for standalone icon assets (SVG). Inline UI icons currently
+# live within their components; drop shared icon files here as the
+# system grows.

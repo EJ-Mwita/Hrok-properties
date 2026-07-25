@@ -1,0 +1,56 @@
+---
+/**
+ * Property Syndication — how private and institutional capital
+ * co-invests through HROK. Presented as a clear, staged process.
+ * Anchor for the future Syndication Portal module.
+ */
+import SectionHeader from '@components/SectionHeader.astro';
+
+const steps = [
+  { n: '01', title: 'Sourcing', desc: 'We originate and screen opportunities through AXVORI, surfacing only evidence-backed deals.' },
+  { n: '02', title: 'Structuring', desc: 'Each mandate is structured with clear terms, governance and aligned incentives.' },
+  { n: '03', title: 'Syndication', desc: 'Qualified investors co-invest at defined minimums with transparent economics.' },
+  { n: '04', title: 'Management', desc: 'HROK actively manages the asset and reports performance throughout the hold.' },
+];
+---
+
+<section class="section" id="syndication" aria-labelledby="synd-title">
+  <div class="container">
+    <SectionHeader
+      id="synd-title"
+      eyebrow="Property Syndication"
+      heading="Co-invest with <em>institutional discipline</em>"
+      intro="A structured pathway for private and institutional capital to access professionally managed Tanzanian property."
+    />
+    <ol class="synd">
+      {steps.map((s, i) => (
+        <li class:list={['synd__step', 'reveal', `reveal-delay-${Math.min(i, 3)}`]}>
+          <span class="synd__n data">{s.n}</span>
+          <h3 class="synd__title">{s.title}</h3>
+          <p class="synd__desc">{s.desc}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .synd {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-6);
+    counter-reset: step;
+  }
+  .synd__step {
+    padding-top: var(--space-5);
+    border-top: 2px solid var(--gold-line);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .synd__n { font-size: var(--text-sm); color: var(--gold); letter-spacing: 0.1em; }
+  .synd__title { font-size: var(--text-lg); color: var(--text-primary); }
+  .synd__desc { font-size: var(--text-sm); color: var(--text-muted); line-height: var(--leading-loose); }
+  @media (max-width: 820px) { .synd { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 460px) { .synd { grid-template-columns: 1fr; } }
+</style>

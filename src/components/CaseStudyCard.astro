@@ -1,0 +1,111 @@
+---
+/**
+ * CaseStudyCard — a single transformation project, presented as an
+ * alternating editorial row. Image is a separate, lazy-loaded file.
+ */
+import type { CaseStudy } from '@data/caseStudies';
+interface Props {
+  study: CaseStudy;
+  index: number;
+}
+const { study, index } = Astro.props;
+const flipped = index % 2 === 1;
+---
+
+<article class:list={['cs', flipped && 'cs--flip', 'reveal']}>
+  <figure class="cs__media">
+    <img src={study.image} alt={`${study.title}, ${study.location}`} loading="lazy" decoding="async" width="720" height="520" />
+    <figcaption class="cs__tag">{study.discipline} · {study.year}</figcaption>
+  </figure>
+
+  <div class="cs__body">
+    <span class="cs__loc data">{study.location}</span>
+    <h2 class="cs__title">{study.title}</h2>
+    <p class="cs__headline">{study.headline}</p>
+
+    <div class="cs__detail">
+      <div><h3>Challenge</h3><p>{study.challenge}</p></div>
+      <div><h3>Approach</h3><p>{study.approach}</p></div>
+      <div><h3>Outcome</h3><p>{study.outcome}</p></div>
+    </div>
+
+    <dl class="cs__metrics">
+      {study.metrics.map((m) => (
+        <div><dt class="data">{m.value}</dt><dd>{m.label}</dd></div>
+      ))}
+    </dl>
+  </div>
+</article>
+
+<style>
+  .cs {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: var(--space-8);
+    align-items: center;
+    padding-block: var(--space-8);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .cs--flip .cs__media { order: 2; }
+  .cs__media {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    position: relative;
+    background: var(--deep);
+  }
+  .cs__media img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .cs__tag {
+    position: absolute;
+    bottom: var(--space-4);
+    left: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    background: color-mix(in srgb, var(--abyss) 72%, transparent);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border-strong);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+  }
+  .cs__loc {
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--gold-dim);
+  }
+  .cs__title { font-size: var(--text-xl); margin: var(--space-3) 0; }
+  .cs__headline {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+  }
+  .cs__detail { display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-6); }
+  .cs__detail h3 {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--space-2);
+  }
+  .cs__detail p { font-size: var(--text-sm); color: var(--text-muted); line-height: var(--leading-loose); }
+  .cs__metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--hairline);
+  }
+  .cs__metrics dt { font-family: var(--font-serif); font-size: var(--text-xl); color: var(--gold); }
+  .cs__metrics dd { margin-top: var(--space-2); font-size: var(--text-2xs); text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-faint); }
+
+  @media (max-width: 860px) {
+    .cs { grid-template-columns: 1fr; }
+    .cs--flip .cs__media { order: 0; }
+  }
+</style>

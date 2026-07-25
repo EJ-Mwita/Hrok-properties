@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Oyster Bay villa">
+  <defs><linearGradient id="o1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#12293c"/><stop offset="1" stop-color="#060c14"/></linearGradient></defs>
+  <rect width="720" height="520" fill="url(#o1)"/>
+  <rect x="160" y="240" width="400" height="200" fill="#122b40"/>
+  <polygon points="160,240 360,150 560,240" fill="#0d2436"/>
+  <g fill="#c9a84c" opacity="0.8"><rect x="210" y="300" width="50" height="70"/><rect x="330" y="300" width="60" height="70"/><rect x="460" y="300" width="50" height="70"/></g>
+  <rect y="440" width="720" height="80" fill="#0a2030"/>
+  <line x1="0" y1="440" x2="720" y2="440" stroke="#17b9a3" stroke-opacity="0.35"/>
+</svg>

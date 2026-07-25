@@ -1,0 +1,103 @@
+---
+/**
+ * About HROK Properties — the positioning statement. Two-column
+ * editorial layout: narrative on the left, credibility facts on
+ * the right. Fully independent of other sections.
+ */
+import SectionHeader from '@components/SectionHeader.astro';
+import { site } from '@data/site';
+---
+
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="container">
+    <SectionHeader
+      id="about-title"
+      eyebrow="About HROK Properties"
+      heading="An institutional approach to <em>African real estate</em>"
+    />
+    <div class="about">
+      <div class="about__body reveal">
+        <p class="about__lede">
+          HROK Properties is not a traditional agency. We are a property
+          performance company — combining proprietary intelligence, institutional
+          discipline and local depth to help owners and investors extract the full
+          financial, operational and strategic value of real estate across Tanzania.
+        </p>
+        <p>
+          Founded in {site.foundingYear} and headquartered in {site.headquarters},
+          we operate across seven integrated capabilities — from property
+          intelligence and investment advisory through to development,
+          implementation and long-term asset management. Every mandate is
+          underpinned by two platforms we built ourselves: <strong>AXVORI</strong>,
+          our land and valuation intelligence engine, and <strong>MSHEE</strong>,
+          our national mortgage intelligence tool.
+        </p>
+        <p class="muted">
+          The result is a firm that underwrites property the way a fund underwrites
+          capital: with evidence, accountability and a long-term view.
+        </p>
+      </div>
+
+      <aside class="about__facts reveal reveal-delay-1">
+        <div class="about__fact">
+          <span class="about__fact-key">Headquarters</span>
+          <span class="about__fact-val">{site.headquarters}</span>
+        </div>
+        <div class="about__fact">
+          <span class="about__fact-key">Founded</span>
+          <span class="about__fact-val">{site.foundingYear}</span>
+        </div>
+        <div class="about__fact">
+          <span class="about__fact-key">Discipline</span>
+          <span class="about__fact-val">Property Intelligence &amp; Investment</span>
+        </div>
+        <div class="about__fact">
+          <span class="about__fact-key">Coverage</span>
+          <span class="about__fact-val">All 26 regions · Mainland Tanzania</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr;
+    gap: var(--space-8);
+    align-items: start;
+  }
+  .about__body { display: flex; flex-direction: column; gap: var(--space-5); }
+  .about__lede {
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+    font-style: italic;
+    color: var(--text-primary);
+    line-height: var(--leading-normal);
+  }
+  .about__body strong { color: var(--gold); font-weight: 500; }
+  .about__facts {
+    border-left: 1px solid var(--gold-line);
+    padding-left: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .about__fact { display: flex; flex-direction: column; gap: var(--space-2); }
+  .about__fact-key {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .about__fact-val {
+    font-family: var(--font-serif);
+    font-size: var(--text-md);
+    color: var(--text-primary);
+  }
+  @media (max-width: 860px) {
+    .about { grid-template-columns: 1fr; }
+    .about__facts { border-left: 0; border-top: 1px solid var(--gold-line); padding-left: 0; padding-top: var(--space-6); }
+  }
+</style>

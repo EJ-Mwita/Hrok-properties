@@ -1,0 +1,41 @@
+---
+/**
+ * Homepage — composed entirely of independent section components.
+ * To reorder, add or remove a section, edit only this list; each
+ * component owns its own content, styling and behaviour.
+ *
+ * NOTE: the previous "Before & After renovation gallery" is
+ * intentionally NOT here — transformation projects now live on the
+ * dedicated /case-studies page.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/Hero.astro';
+import About from '@components/About.astro';
+import CoreServices from '@components/CoreServices.astro';
+import FeaturedOpportunities from '@components/FeaturedOpportunities.astro';
+import WhyHrok from '@components/WhyHrok.astro';
+import Axvori from '@components/Axvori.astro';
+import Mshee from '@components/Mshee.astro';
+import Syndication from '@components/Syndication.astro';
+import InvestorRelations from '@components/InvestorRelations.astro';
+import Contact from '@components/Contact.astro';
+import { site } from '@data/site';
+---
+
+<BaseLayout
+  title={`${site.name} · ${site.tagline}`}
+  description={site.description}
+  path="/"
+  isHome
+>
+  <Hero />
+  <About />
+  <CoreServices />
+  <FeaturedOpportunities />
+  <WhyHrok />
+  <Axvori />
+  <Mshee />
+  <Syndication />
+  <InvestorRelations />
+  <Contact />
+</BaseLayout>

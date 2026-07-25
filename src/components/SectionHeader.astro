@@ -1,0 +1,42 @@
+---
+/**
+ * SectionHeader — consistent eyebrow + heading + intro across
+ * every section. `heading` accepts inline <em> for gold emphasis.
+ */
+interface Props {
+  eyebrow?: string;
+  heading: string;
+  intro?: string;
+  align?: 'start' | 'center';
+  id?: string;
+}
+const { eyebrow, heading, intro, align = 'start', id } = Astro.props;
+---
+
+<header class:list={['section-header', align === 'center' && 'section-header--center']}>
+  {eyebrow && <span class:list={['eyebrow', align === 'center' && 'eyebrow--center']}>{eyebrow}</span>}
+  <h2 id={id} class="section-header__title reveal" set:html={heading} />
+  {intro && <p class="section-header__intro lede reveal reveal-delay-1">{intro}</p>}
+</header>
+
+<style>
+  .section-header {
+    max-width: 760px;
+    margin-bottom: var(--space-8);
+  }
+  .section-header--center {
+    max-width: 720px;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .section-header__title {
+    font-size: var(--text-2xl);
+    margin-top: var(--space-4);
+  }
+  .section-header__intro {
+    margin-top: var(--space-5);
+  }
+  .section-header--center .section-header__intro {
+    margin-inline: auto;
+  }
+</style>

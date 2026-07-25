@@ -1,0 +1,24 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Button from '@components/Button.astro';
+---
+
+<BaseLayout title="Page not found" description="The page you were looking for could not be found." path="/404" noindex>
+  <section class="section notfound">
+    <div class="container container--narrow notfound__inner">
+      <span class="eyebrow eyebrow--center">Error 404</span>
+      <h1 class="notfound__title">This page has <em>moved on</em></h1>
+      <p class="lede">The page you were looking for isn’t here. Let’s get you back to solid ground.</p>
+      <div class="notfound__actions">
+        <Button href="/" variant="primary">Return home</Button>
+        <Button href="/#contact" variant="ghost">Contact us</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .notfound { min-height: 62vh; display: grid; place-items: center; text-align: center; }
+  .notfound__title { font-size: var(--text-3xl); margin: var(--space-4) 0 var(--space-5); }
+  .notfound__actions { display: flex; justify-content: center; gap: var(--space-4); margin-top: var(--space-6); flex-wrap: wrap; }
+</style>

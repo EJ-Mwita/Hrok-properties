@@ -1,0 +1,124 @@
+/* ============================================================
+   HROK PROPERTIES v2 — DESIGN TOKENS
+   The single source of truth for the visual language.
+   Institutional · Luxury · African excellence · Data-driven.
+   Every colour, type step, space unit and motion curve lives
+   here so the brand stays coherent as the platform scales.
+   ============================================================ */
+
+:root {
+  /* ---- Brand surfaces (black, layered for depth) ---- */
+  --void: #04070d;
+  --abyss: #060c14;
+  --deep: #0a1420;
+  --navy: #0d1d30;
+  --slate: #142540;
+  --panel: #17273f;
+  --surface: #1c3352;
+  --lift: #24406a;
+
+  /* ---- Gold (the signature accent) ---- */
+  --gold: #c9a84c;
+  --gold-bright: #ddb96a;
+  --gold-light: #edd088;
+  --gold-dim: #8b6a2a;
+  --gold-glow: rgba(201, 168, 76, 0.14);
+  --gold-line: rgba(201, 168, 76, 0.24);
+
+  /* ---- Intelligence accent (AXVORI teal — used sparingly) ---- */
+  --intel: #17b9a3;
+  --intel-bright: #22e0c6;
+  --intel-glow: rgba(23, 185, 163, 0.12);
+
+  /* ---- Text ---- */
+  --text-primary: #f4efe4;
+  --text-secondary: #cfc6ad;
+  --text-muted: #97917f;
+  --text-faint: #5e6a7c;
+  --text-on-gold: #0a0f18;
+
+  /* ---- Lines & borders ---- */
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.12);
+  --hairline: rgba(255, 255, 255, 0.06);
+
+  /* ---- Semantic ---- */
+  --positive: #4ad486;
+  --caution: #e0a030;
+  --danger: #ff7b6b;
+
+  /* ---- Typography ---- */
+  --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'Space Mono', 'SFMono-Regular', ui-monospace, monospace;
+
+  /* Fluid type scale (clamp: min · preferred · max) */
+  --text-2xs: 0.6875rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.85rem;
+  --text-base: 0.95rem;
+  --text-md: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-lg: clamp(1.15rem, 1.05rem + 0.5vw, 1.4rem);
+  --text-xl: clamp(1.4rem, 1.2rem + 1vw, 1.9rem);
+  --text-2xl: clamp(1.9rem, 1.5rem + 2vw, 2.9rem);
+  --text-3xl: clamp(2.6rem, 1.9rem + 3.4vw, 4.4rem);
+  --text-display: clamp(3.2rem, 2rem + 5.6vw, 6.5rem);
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.2;
+  --leading-normal: 1.5;
+  --leading-loose: 1.75;
+
+  --tracking-tight: -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide: 0.18em;
+  --tracking-wider: 0.28em;
+
+  /* ---- Spacing scale (8pt-ish, fluid where useful) ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-y: clamp(4.5rem, 3rem + 7vw, 9rem);
+
+  /* ---- Layout ---- */
+  --container: 1240px;
+  --container-narrow: 820px;
+  --container-wide: 1440px;
+  --gutter: clamp(1.25rem, 0.5rem + 3vw, 3.5rem);
+
+  /* ---- Radii ---- */
+  --radius-sm: 4px;
+  --radius: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* ---- Elevation ---- */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.7);
+  --shadow-gold: 0 20px 60px -24px rgba(201, 168, 76, 0.35);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 180ms;
+  --duration-base: 320ms;
+  --duration-slow: 620ms;
+
+  /* ---- z-index scale ---- */
+  --z-nav: 100;
+  --z-overlay: 200;
+  --z-modal: 300;
+
+  color-scheme: dark;
+}
+
+/* The brand is a single committed dark, luxury look. If a future
+   light surface is ever needed (e.g. an investor PDF export view),
+   it is introduced as an explicit opt-in scope, never a global flip. */

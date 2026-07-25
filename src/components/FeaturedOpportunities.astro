@@ -1,0 +1,124 @@
+---
+/**
+ * Featured Investment Opportunities — a curated shortlist of live
+ * deals. Cards use separate, lazy-loaded image files under
+ * /public/images/opportunities. This section will later be powered
+ * by the Investor Dashboard module without changing the markup.
+ */
+import SectionHeader from '@components/SectionHeader.astro';
+import Button from '@components/Button.astro';
+import { opportunities } from '@data/opportunities';
+---
+
+<section class="section" id="opportunities" aria-labelledby="opp-title">
+  <div class="container">
+    <div class="opp__head">
+      <SectionHeader
+        id="opp-title"
+        eyebrow="Featured Opportunities"
+        heading="Institutional-grade <em>investment opportunities</em>"
+        intro="A selection of live and structuring mandates across Tanzania’s highest-conviction submarkets."
+      />
+      <div class="opp__head-cta reveal reveal-delay-2">
+        <Button href="/#investors" variant="link">Request the full pipeline</Button>
+      </div>
+    </div>
+
+    <ul class="opp__grid">
+      {opportunities.map((o, i) => (
+        <li class:list={['opp-card', 'reveal', `reveal-delay-${Math.min(i, 3)}`]}>
+          <div class="opp-card__media">
+            <img src={o.image} alt={`${o.name}, ${o.location}`} loading="lazy" decoding="async" width="640" height="420" />
+            <span class:list={['opp-card__status', `is-${o.status.toLowerCase().replace(/\s+/g, '-')}`]}>{o.status}</span>
+          </div>
+          <div class="opp-card__body">
+            <span class="opp-card__loc data">{o.location}</span>
+            <h3 class="opp-card__name">{o.name}</h3>
+            <p class="opp-card__summary">{o.summary}</p>
+            <dl class="opp-card__stats">
+              <div><dt>Target yield</dt><dd class="data">{o.targetYield}</dd></div>
+              <div><dt>Hold</dt><dd class="data">{o.holdPeriod}</dd></div>
+              <div><dt>Minimum</dt><dd class="data">{o.minimum}</dd></div>
+            </dl>
+            <span class="opp-card__use">{o.useClass}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .opp__head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+  }
+  .opp__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--space-5);
+  }
+  .opp-card {
+    border: 1px solid var(--border);
+    background: var(--deep);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: border-color var(--duration-base), transform var(--duration-base) var(--ease-out);
+  }
+  .opp-card:hover { border-color: var(--gold-line); transform: translateY(-4px); }
+  .opp-card__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+  .opp-card__media img { width: 100%; height: 100%; object-fit: cover; }
+  .opp-card__status {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-sm);
+    background: color-mix(in srgb, var(--abyss) 70%, transparent);
+    backdrop-filter: blur(6px);
+    border: 1px solid var(--border-strong);
+    color: var(--text-secondary);
+  }
+  .opp-card__status.is-open { color: var(--positive); border-color: color-mix(in srgb, var(--positive) 40%, transparent); }
+  .opp-card__status.is-structuring { color: var(--gold); border-color: var(--gold-line); }
+  .opp-card__body { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
+  .opp-card__loc {
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--gold-dim);
+  }
+  .opp-card__name { font-size: var(--text-lg); color: var(--text-primary); }
+  .opp-card__summary { font-size: var(--text-sm); color: var(--text-muted); line-height: var(--leading-normal); }
+  .opp-card__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--hairline);
+  }
+  .opp-card__stats dt {
+    font-size: var(--text-2xs);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-faint);
+  }
+  .opp-card__stats dd { font-size: var(--text-md); color: var(--gold); margin-top: 2px; }
+  .opp-card__use {
+    margin-top: var(--space-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+</style>

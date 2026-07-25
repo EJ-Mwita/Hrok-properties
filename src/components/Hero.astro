@@ -1,0 +1,94 @@
+---
+/**
+ * Hero — the opening statement. Editorial serif headline, a single
+ * clear value proposition, primary + secondary CTAs, and a compact
+ * credibility strip. Background artwork is a separate SVG asset
+ * (no inlined raster), keeping the HTML small and fast.
+ */
+import Button from '@components/Button.astro';
+import { metrics } from '@data/whyHrok';
+const heroMetrics = metrics.slice(0, 3);
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <img class="hero__bg" src="/images/hero/hero-grid.svg" alt="" aria-hidden="true" loading="eager" fetchpriority="high" width="1600" height="900" />
+  <div class="container hero__inner">
+    <p class="eyebrow reveal">Dar es Salaam · Tanzania</p>
+    <h1 id="hero-title" class="hero__title reveal reveal-delay-1">
+      We don’t just manage property.<br /><em>We improve its performance.</em>
+    </h1>
+    <p class="hero__lede lede reveal reveal-delay-2">
+      HROK Properties is Tanzania’s institutional property intelligence, investment
+      and asset-optimisation company — turning real estate into measurable financial
+      performance through evidence, not estimation.
+    </p>
+    <div class="hero__actions reveal reveal-delay-3">
+      <Button href="/#opportunities" variant="primary">View opportunities</Button>
+      <Button href="/#axvori" variant="ghost">Explore AXVORI</Button>
+    </div>
+
+    <dl class="hero__proof reveal reveal-delay-3">
+      {heroMetrics.map((m) => (
+        <div class="hero__proof-item">
+          <dt class="data">{m.value}{m.suffix ?? ''}</dt>
+          <dd>{m.label}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    padding-block: clamp(5rem, 3rem + 12vw, 11rem) var(--section-y);
+    border-bottom: 1px solid var(--border);
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+    z-index: 0;
+    pointer-events: none;
+    mask-image: radial-gradient(120% 90% at 70% 0%, #000 30%, transparent 78%);
+  }
+  .hero__inner { position: relative; z-index: 1; max-width: 940px; }
+  .hero__title {
+    font-size: var(--text-display);
+    margin-top: var(--space-5);
+  }
+  .hero__lede {
+    margin-top: var(--space-6);
+    max-width: 60ch;
+    font-size: var(--text-lg);
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-7);
+  }
+  .hero__proof {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+    margin-top: var(--space-9);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--hairline);
+  }
+  .hero__proof-item dt {
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+    color: var(--gold);
+  }
+  .hero__proof-item dd {
+    margin-top: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    max-width: 22ch;
+  }
+</style>

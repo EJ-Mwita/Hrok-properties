@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Bagamoyo logistics park">
+  <defs><linearGradient id="b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141f2e"/><stop offset="1" stop-color="#060c14"/></linearGradient></defs>
+  <rect width="640" height="420" fill="url(#b1)"/>
+  <g fill="#101c2c"><rect x="40" y="230" width="240" height="120"/><rect x="300" y="210" width="300" height="140"/></g>
+  <g fill="none" stroke="#243d62" stroke-width="2"><path d="M40 260 H280"/><path d="M40 290 H280"/><path d="M40 320 H280"/><path d="M300 250 H600"/><path d="M300 285 H600"/><path d="M300 320 H600"/></g>
+  <g fill="#c9a84c" opacity="0.8"><rect x="70" y="350" width="60" height="6"/><rect x="150" y="350" width="60" height="6"/><rect x="330" y="350" width="80" height="6"/><rect x="450" y="350" width="80" height="6"/></g>
+  <path d="M0 380 H640" stroke="#c9a84c" stroke-opacity="0.3"/>
+</svg>

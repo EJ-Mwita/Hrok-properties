@@ -1,0 +1,73 @@
+---
+/**
+ * Case Studies — the dedicated home for transformation projects
+ * (replacing the old homepage Before & After gallery). Driven by
+ * @data/caseStudies; add a project by adding one entry there.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SectionHeader from '@components/SectionHeader.astro';
+import CaseStudyCard from '@components/CaseStudyCard.astro';
+import Button from '@components/Button.astro';
+import { caseStudies } from '@data/caseStudies';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Case Studies — HROK Properties',
+  hasPart: caseStudies.map((c) => ({
+    '@type': 'CreativeWork',
+    name: c.title,
+    about: c.discipline,
+    locationCreated: c.location,
+  })),
+};
+---
+
+<BaseLayout
+  title="Case Studies"
+  description="Real estate transformation projects by HROK Properties — asset optimisation, valuation and hospitality turnarounds across Tanzania, with measurable outcomes."
+  path="/case-studies"
+  schemas={[schema]}
+>
+  <section class="section case-intro">
+    <div class="container container--narrow">
+      <SectionHeader
+        align="center"
+        eyebrow="Case Studies"
+        heading="Transformation, <em>measured</em>"
+        intro="How HROK Properties turns underperforming real estate into measurable financial performance — a selection of institutional mandates across Tanzania."
+      />
+    </div>
+  </section>
+
+  <section class="section--tight">
+    <div class="container">
+      {caseStudies.map((study, i) => <CaseStudyCard study={study} index={i} />)}
+    </div>
+  </section>
+
+  <section class="section case-cta">
+    <div class="container container--narrow case-cta__inner reveal">
+      <h2 class="case-cta__title">Have an asset that could <em>perform better?</em></h2>
+      <p class="lede">Start with an evidence-based assessment from the HROK Properties team.</p>
+      <div class="case-cta__actions">
+        <Button href="/#contact" variant="primary">Request an assessment</Button>
+        <Button href="/#opportunities" variant="ghost">View opportunities</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .case-intro { padding-bottom: var(--space-6); }
+  .case-cta { border-top: 1px solid var(--border); }
+  .case-cta__inner { text-align: center; }
+  .case-cta__title { font-size: var(--text-2xl); margin-bottom: var(--space-4); }
+  .case-cta__actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+</style>
