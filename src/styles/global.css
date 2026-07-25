@@ -120,10 +120,6 @@ p {
   max-width: var(--container-narrow);
 }
 
-.container--wide {
-  max-width: var(--container-wide);
-}
-
 .section {
   padding-block: var(--section-y);
   position: relative;

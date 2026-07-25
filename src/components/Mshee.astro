@@ -1,11 +1,11 @@
 ---
 /**
  * MSHEE Mortgage Intelligence — connects every valuation to real
- * financing pathways. Mirror of the AXVORI layout (visual on the
- * left) for editorial rhythm. Anchor for the future Mortgage
+ * financing pathways. Thin wrapper over the shared PlatformFeature
+ * layout (visual on the left); anchor for the future Mortgage
  * Calculator and financing modules.
  */
-import Button from '@components/Button.astro';
+import PlatformFeature from '@components/PlatformFeature.astro';
 
 const capabilities = [
   'Maps valuations to live mortgage products',
@@ -15,78 +15,16 @@ const capabilities = [
 ];
 ---
 
-<section class="section platform platform--gold" id="mshee" aria-labelledby="mshee-title">
-  <div class="container platform__grid platform__grid--reverse">
-    <figure class="platform__visual reveal">
-      <img src="/images/platform/mshee-console.svg" alt="MSHEE mortgage readiness console showing affordability and repayment estimates" loading="lazy" decoding="async" width="720" height="560" />
-    </figure>
-
-    <div class="platform__content reveal reveal-delay-1">
-      <span class="eyebrow">MSHEE · Mortgage Intelligence</span>
-      <h2 id="mshee-title" class="platform__title">
-        From valuation to <em>financing</em>, in one step
-      </h2>
-      <p class="platform__lede lede">
-        A property is only an opportunity if it can be financed. MSHEE connects
-        every AXVORI valuation directly to real mortgage pathways — turning a
-        number into a route to ownership and investment.
-      </p>
-      <ul class="platform__caps">
-        {capabilities.map((c) => (
-          <li><span class="platform__tick" aria-hidden="true">◆</span>{c}</li>
-        ))}
-      </ul>
-      <div class="platform__actions">
-        <Button href="/#contact" variant="ghost">Assess mortgage readiness</Button>
-      </div>
-      <p class="platform__future data">Modules in roadmap · Mortgage Calculator · Lender Network</p>
-    </div>
-  </div>
-</section>
-
-<style>
-  .platform { border-bottom: 1px solid var(--border); }
-  .platform--gold { background: linear-gradient(180deg, var(--void), var(--abyss)); }
-  .platform__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-8);
-    align-items: center;
-  }
-  .platform__title { font-size: var(--text-2xl); margin-top: var(--space-4); }
-  .platform__lede { margin-top: var(--space-5); max-width: 46ch; }
-  .platform__caps {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    margin-top: var(--space-6);
-  }
-  .platform__caps li {
-    display: flex;
-    gap: var(--space-4);
-    align-items: baseline;
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
-  }
-  .platform__tick { color: var(--gold); font-size: 0.7em; }
-  .platform__actions { margin-top: var(--space-7); }
-  .platform__future {
-    margin-top: var(--space-6);
-    font-size: var(--text-2xs);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-faint);
-  }
-  .platform__visual {
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    background: var(--deep);
-    box-shadow: var(--shadow);
-  }
-  .platform__visual img { width: 100%; height: auto; }
-  @media (max-width: 860px) {
-    .platform__grid { grid-template-columns: 1fr; }
-    .platform__grid--reverse .platform__visual { order: -1; }
-  }
-</style>
+<PlatformFeature
+  id="mshee"
+  accent="gold"
+  background="void-abyss"
+  reverse
+  eyebrow="MSHEE · Mortgage Intelligence"
+  heading="From valuation to <em>financing</em>, in one step"
+  lede="A property is only an opportunity if it can be financed. MSHEE connects every AXVORI valuation directly to real mortgage pathways — turning a number into a route to ownership and investment."
+  capabilities={capabilities}
+  cta={{ href: '/#contact', label: 'Assess mortgage readiness' }}
+  futureNote="Modules in roadmap · Mortgage Calculator · Lender Network"
+  image={{ src: '/images/platform/mshee-console.svg', alt: 'MSHEE mortgage readiness console showing affordability and repayment estimates', width: 720, height: 560 }}
+/>

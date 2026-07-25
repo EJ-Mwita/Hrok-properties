@@ -23,7 +23,6 @@ export const contact = {
   phoneDisplay: '+255 754 640 371',
   phoneHref: 'tel:+255754640371',
   whatsapp: 'https://wa.me/255754640371',
-  addressLines: ['HROK Properties Limited', 'Bagamoyo Road Corridor', 'Dar es Salaam, Tanzania'],
 } as const;
 
 export const social = {

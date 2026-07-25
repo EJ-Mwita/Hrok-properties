@@ -21,7 +21,7 @@
   --gold: #c9a84c;
   --gold-bright: #ddb96a;
   --gold-light: #edd088;
-  --gold-dim: #8b6a2a;
+  --gold-dim: #a5843a;
   --gold-glow: rgba(201, 168, 76, 0.14);
   --gold-line: rgba(201, 168, 76, 0.24);
 
@@ -34,7 +34,8 @@
   --text-primary: #f4efe4;
   --text-secondary: #cfc6ad;
   --text-muted: #97917f;
-  --text-faint: #5e6a7c;
+  /* Lightened to meet WCAG AA (4.5:1) for small text on dark surfaces. */
+  --text-faint: #78859a;
   --text-on-gold: #0a0f18;
 
   /* ---- Lines & borders ---- */
@@ -90,7 +91,6 @@
   /* ---- Layout ---- */
   --container: 1240px;
   --container-narrow: 820px;
-  --container-wide: 1440px;
   --gutter: clamp(1.25rem, 0.5rem + 3vw, 3.5rem);
 
   /* ---- Radii ---- */

@@ -19,12 +19,20 @@ import { contact, site } from '@data/site';
       </p>
       <ul class="contact__channels">
         <li>
-          <span class="contact__key">Email</span>
+          <span class="contact__key">General enquiries</span>
           <a href={`mailto:${contact.general}`}>{contact.general}</a>
         </li>
         <li>
-          <span class="contact__key">Phone · WhatsApp</span>
+          <span class="contact__key">Investor relations</span>
+          <a href={`mailto:${contact.investors}`}>{contact.investors}</a>
+        </li>
+        <li>
+          <span class="contact__key">Phone</span>
           <a href={contact.phoneHref}>{contact.phoneDisplay}</a>
+        </li>
+        <li>
+          <span class="contact__key">WhatsApp</span>
+          <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">{contact.phoneDisplay}</a>
         </li>
         <li>
           <span class="contact__key">Office</span>

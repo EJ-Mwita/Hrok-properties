@@ -1,11 +1,10 @@
 ---
 /**
  * AXVORI Intelligence Platform — flagship land & valuation engine.
- * Editorial split layout with a styled "console" panel. The panel is
- * a real, lazy-loaded SVG asset (no inlined raster). This section is
- * the anchor for the future AXVORI GIS / valuation / title modules.
+ * Thin wrapper over the shared PlatformFeature layout; the anchor for
+ * the future AXVORI GIS / valuation / title modules.
  */
-import Button from '@components/Button.astro';
+import PlatformFeature from '@components/PlatformFeature.astro';
 
 const capabilities = [
   'Instant valuation across all 9 land-use classes',
@@ -15,81 +14,15 @@ const capabilities = [
 ];
 ---
 
-<section class="section platform platform--intel" id="axvori" aria-labelledby="axvori-title">
-  <div class="container platform__grid">
-    <div class="platform__content reveal">
-      <span class="eyebrow eyebrow--intel">AXVORI · Intelligence Platform</span>
-      <h2 id="axvori-title" class="platform__title">
-        Land &amp; valuation intelligence, <em>engineered</em>
-      </h2>
-      <p class="platform__lede lede">
-        AXVORI is our proprietary engine for understanding what land is truly
-        worth. It grounds every valuation in official reference data — so clients
-        act on evidence, not estimation.
-      </p>
-      <ul class="platform__caps">
-        {capabilities.map((c) => (
-          <li><span class="platform__tick" aria-hidden="true">◆</span>{c}</li>
-        ))}
-      </ul>
-      <div class="platform__actions">
-        <Button href="/#contact" variant="ghost">Request a valuation</Button>
-      </div>
-      <p class="platform__future data">Modules in roadmap · GIS · Title Intelligence · Market Analytics</p>
-    </div>
-
-    <figure class="platform__visual reveal reveal-delay-1">
-      <img src="/images/platform/axvori-console.svg" alt="AXVORI valuation console showing a zone valuation with confidence score" loading="lazy" decoding="async" width="720" height="560" />
-    </figure>
-  </div>
-</section>
-
-<style>
-  .platform { border-block: 1px solid var(--border); }
-  .platform--intel { background: linear-gradient(180deg, var(--abyss), var(--void)); }
-  .platform__grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: var(--space-8);
-    align-items: center;
-  }
-  .eyebrow--intel { color: var(--intel); }
-  .eyebrow--intel::before { background: color-mix(in srgb, var(--intel) 45%, transparent); }
-  .platform__title { font-size: var(--text-2xl); margin-top: var(--space-4); }
-  .platform__title em { color: var(--intel); }
-  .platform__lede { margin-top: var(--space-5); max-width: 46ch; }
-  .platform__caps {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-4);
-    margin-top: var(--space-6);
-  }
-  .platform__caps li {
-    display: flex;
-    gap: var(--space-4);
-    align-items: baseline;
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
-  }
-  .platform__tick { color: var(--intel); font-size: 0.7em; }
-  .platform__actions { margin-top: var(--space-7); }
-  .platform__future {
-    margin-top: var(--space-6);
-    font-size: var(--text-2xs);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-faint);
-  }
-  .platform__visual {
-    border: 1px solid var(--border-strong);
-    border-radius: var(--radius-lg);
-    overflow: hidden;
-    background: var(--deep);
-    box-shadow: var(--shadow);
-  }
-  .platform__visual img { width: 100%; height: auto; }
-  @media (max-width: 860px) {
-    .platform__grid { grid-template-columns: 1fr; }
-    .platform__visual { order: -1; }
-  }
-</style>
+<PlatformFeature
+  id="axvori"
+  accent="intel"
+  background="abyss-void"
+  eyebrow="AXVORI · Intelligence Platform"
+  heading="Land &amp; valuation intelligence, <em>engineered</em>"
+  lede="AXVORI is our proprietary engine for understanding what land is truly worth. It grounds every valuation in official reference data — so clients act on evidence, not estimation."
+  capabilities={capabilities}
+  cta={{ href: '/#contact', label: 'Request a valuation' }}
+  futureNote="Modules in roadmap · GIS · Title Intelligence · Market Analytics"
+  image={{ src: '/images/platform/axvori-console.svg', alt: 'AXVORI valuation console showing a zone valuation with confidence score', width: 720, height: 560 }}
+/>

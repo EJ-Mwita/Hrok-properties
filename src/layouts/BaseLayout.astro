@@ -21,7 +21,7 @@ const {
   title,
   description = site.description,
   path = '/',
-  ogImage = '/images/og/hrok-properties-og.svg',
+  ogImage = '/images/og/hrok-properties-og.png',
   noindex = false,
   isHome = false,
   schemas = [],
@@ -72,6 +72,14 @@ const graphs = [organizationSchema(), webPageSchema({ title, description, path }
     {graphs.map((graph) => (
       <script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
     ))}
+
+    <!-- No-JS resilience: scroll-reveal is a progressive enhancement.
+         Without JS, reveal elements must be fully visible, not hidden. -->
+    <noscript>
+      <style>
+        .reveal { opacity: 1 !important; transform: none !important; }
+      </style>
+    </noscript>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
