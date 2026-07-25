@@ -1,0 +1,21 @@
+{
+  "name": "hrok-properties-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "HROK Properties — standalone property performance & asset optimization site (AXVORI · MSHEE). Static passthrough extraction from HROK Holdings.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "^4.15.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.0",
+    "typescript": "^5.5.0"
+  }
+}
