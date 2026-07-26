@@ -1,0 +1,98 @@
+---
+/**
+ * The Hidden Value Problem — the market problem, stated before HROK.
+ * Owners evaluate what a property IS, not what it could BECOME, and
+ * value goes unrealised. HROK exists to close that gap — with
+ * evidence, and not always through redevelopment.
+ *
+ * Uses the established design system only (SectionHeader, pills,
+ * token-driven styling). No new visual identity.
+ */
+import SectionHeader from '@components/SectionHeader.astro';
+
+const assetTypes = [
+  'Underutilised homes',
+  'Distressed assets',
+  'Poorly configured rentals',
+  'Hotels',
+  'Vacant land',
+  'Commercial buildings',
+  'Mixed-use opportunities',
+];
+---
+
+<section class="section" id="problem" aria-labelledby="problem-title">
+  <div class="container">
+    <SectionHeader
+      id="problem-title"
+      eyebrow="The Hidden Value Problem"
+      heading="Most property earns far less than it <em>could</em>"
+      intro="Across Tanzania, real estate worth many millions underperforms — not because the assets are poor, but because owners evaluate what a property is today instead of what it could become."
+    />
+
+    <div class="problem__assets reveal">
+      <span class="problem__assets-label">Value hides in plain sight across</span>
+      <ul class="problem__pills">
+        {assetTypes.map((a) => <li>{a}</li>)}
+      </ul>
+    </div>
+
+    <div class="problem__resolution reveal reveal-delay-1">
+      <p class="problem__lead">
+        HROK exists to identify the highest-value strategy for every asset.
+      </p>
+      <p class="problem__body">
+        Not every answer is redevelopment. Sometimes the best decision is to retain
+        the existing use exactly as it is. The recommendation is always driven by
+        evidence — never by a desire to build.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .problem__assets {
+    margin-top: var(--space-4);
+    padding-block: var(--space-7);
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .problem__assets-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: var(--space-5);
+  }
+  .problem__pills { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .problem__pills li {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-pill);
+  }
+
+  .problem__resolution {
+    margin-top: var(--space-8);
+    max-width: 760px;
+    padding-left: var(--space-6);
+    border-left: 2px solid var(--gold);
+  }
+  .problem__lead {
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+    color: var(--text-primary);
+  }
+  .problem__body {
+    margin-top: var(--space-4);
+    font-size: var(--text-md);
+    line-height: var(--leading-loose);
+    color: var(--text-muted);
+  }
+</style>

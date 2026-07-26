@@ -19,14 +19,25 @@ const flipped = index % 2 === 1;
   </figure>
 
   <div class="cs__body">
-    <span class="cs__loc data">{study.location}</span>
+    <span class="cs__loc data">
+      {study.location}
+      {study.flagship && <span class="cs__flagship">Flagship Asset Optimisation Project</span>}
+    </span>
     <h2 class="cs__title">{study.title}</h2>
     <p class="cs__headline">{study.headline}</p>
 
     <div class="cs__detail">
       <div><h3>Challenge</h3><p>{study.challenge}</p></div>
-      <div><h3>Approach</h3><p>{study.approach}</p></div>
-      <div><h3>Outcome</h3><p>{study.outcome}</p></div>
+      <div><h3>HROK Analysis</h3><p>{study.approach}</p></div>
+    </div>
+
+    <p class="cs__recommendation">
+      <span class="cs__rec-label">Recommendation</span>
+      <span class="cs__rec-value">{study.recommendation}</span>
+    </p>
+
+    <div class="cs__detail cs__detail--impact">
+      <div><h3>Commercial impact</h3><p>{study.outcome}</p></div>
     </div>
 
     <dl class="cs__metrics">
@@ -71,12 +82,44 @@ const flipped = index % 2 === 1;
     border-radius: var(--radius-sm);
   }
   .cs__loc {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
     font-size: var(--text-2xs);
     letter-spacing: var(--tracking-wide);
     text-transform: uppercase;
     color: var(--gold-dim);
   }
+  .cs__flagship {
+    color: var(--gold);
+    border: 1px solid var(--gold-line);
+    padding: 2px var(--space-3);
+    border-radius: var(--radius-pill);
+  }
   .cs__title { font-size: var(--text-xl); margin: var(--space-3) 0; }
+  .cs__recommendation {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid var(--gold-line);
+    border-radius: var(--radius);
+    background: var(--gold-glow);
+  }
+  .cs__rec-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--gold-dim);
+  }
+  .cs__rec-value {
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+    color: var(--gold);
+  }
   .cs__headline {
     font-family: var(--font-serif);
     font-style: italic;

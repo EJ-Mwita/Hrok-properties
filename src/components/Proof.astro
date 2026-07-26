@@ -1,0 +1,104 @@
+---
+/**
+ * Proof — real client work, placed BEFORE the methodology. People
+ * trust evidence before process. The flagship (Mikocheni B) gets the
+ * full treatment via CaseStudyCard; Diana and Angela are shown as
+ * supporting demonstrations of HROK's thinking. Links to the full
+ * case-studies page for detail.
+ *
+ * Reuses existing components and tokens — no new visual identity.
+ */
+import SectionHeader from '@components/SectionHeader.astro';
+import CaseStudyCard from '@components/CaseStudyCard.astro';
+import Button from '@components/Button.astro';
+import { caseStudies } from '@data/caseStudies';
+
+const flagship = caseStudies.find((c) => c.flagship) ?? caseStudies[0];
+const supporting = caseStudies.filter((c) => c.slug !== flagship.slug).slice(0, 2);
+---
+
+<section class="section" id="proof" aria-labelledby="proof-title">
+  <div class="container">
+    <SectionHeader
+      id="proof-title"
+      eyebrow="The Evidence"
+      heading="Proof, before <em>process</em>"
+      intro="These are real HROK engagements. In each, the value we created was not construction — it was identifying the highest-value strategy for the asset. They demonstrate our thinking; they are not marketing."
+    />
+
+    <CaseStudyCard study={flagship} index={0} />
+
+    <ul class="proof__supporting">
+      {supporting.map((c) => (
+        <li class="proof__card reveal">
+          <span class="proof__loc data">{c.location}</span>
+          <h3 class="proof__name">{c.title}</h3>
+          <p class="proof__headline">{c.headline}</p>
+          <p class="proof__rec">
+            <span class="proof__rec-label">Recommendation</span>
+            <span class="proof__rec-value">{c.recommendation}</span>
+          </p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="proof__cta reveal reveal-delay-1">
+      <Button href="/case-studies" variant="link">Read the full case studies</Button>
+    </div>
+  </div>
+</section>
+
+<style>
+  .proof__supporting {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-5);
+    margin-top: var(--space-7);
+  }
+  .proof__card {
+    border: 1px solid var(--border);
+    background: var(--deep);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .proof__loc {
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--gold-dim);
+  }
+  .proof__name { font-size: var(--text-lg); color: var(--text-primary); }
+  .proof__headline {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-md);
+    color: var(--text-secondary);
+  }
+  .proof__rec {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-top: auto;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--hairline);
+  }
+  .proof__rec-label {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .proof__rec-value {
+    font-family: var(--font-serif);
+    font-size: var(--text-md);
+    color: var(--gold);
+  }
+  .proof__cta { margin-top: var(--space-7); }
+
+  @media (max-width: 700px) {
+    .proof__supporting { grid-template-columns: 1fr; }
+  }
+</style>

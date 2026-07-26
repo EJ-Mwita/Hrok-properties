@@ -1,9 +1,15 @@
 # HROK Properties — v2
 
-Institutional real estate **intelligence, investment and asset-optimisation**
-platform for HROK Properties Limited (Dar es Salaam, Tanzania). A clean, modular
-Astro application — the long-term digital infrastructure of the business, not a
-throwaway marketing page.
+Digital headquarters for **HROK Properties Limited** (Dar es Salaam, Tanzania) —
+a **property performance company** that helps owners and investors discover the
+highest-value strategy for every asset through evidence-based analysis and
+disciplined execution. A clean, modular Astro application built as long-term
+infrastructure, not a throwaway marketing page.
+
+**Positioning & methodology are documented internally in
+[`docs/HROK_METHOD.md`](docs/HROK_METHOD.md)** — the source of truth for the
+HROK philosophy, the five-stage Method, and the **HROK Decision Framework™**
+(AXVORI → Highest & Best Use ← MSHEE). Read it before changing site copy.
 
 ## Principles
 

@@ -7,11 +7,11 @@
 export const site = {
   name: 'HROK Properties',
   legalName: 'HROK Properties Limited',
-  tagline: 'Property Performance & Asset Optimisation',
+  tagline: 'Property Decision Intelligence',
   domain: 'hrokproperties.com',
   url: 'https://hrokproperties.com',
   description:
-    'HROK Properties is Tanzania’s institutional property intelligence, investment and asset-optimisation company — turning real estate into measurable financial performance through evidence, not estimation.',
+    'HROK Properties is a property performance company. We help owners and investors discover the highest-value strategy for every real estate asset — through evidence-based analysis and disciplined execution.',
   locale: 'en',
   foundingYear: 2024,
   headquarters: 'Dar es Salaam, Tanzania',
@@ -40,8 +40,7 @@ export type NavLink = { label: string; href: string };
 
 export const primaryNav: NavLink[] = [
   { label: 'About', href: '/#about' },
-  { label: 'Services', href: '/#services' },
-  { label: 'Opportunities', href: '/#opportunities' },
+  { label: 'The Method', href: '/#method' },
   { label: 'AXVORI', href: '/#axvori' },
   { label: 'MSHEE', href: '/#mshee' },
   { label: 'Case Studies', href: '/case-studies' },
@@ -59,19 +58,19 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
     ],
   },
   {
-    heading: 'Services',
+    heading: 'The Method',
     links: [
-      { label: 'Property Intelligence', href: '/#services' },
-      { label: 'Investment Advisory', href: '/#services' },
-      { label: 'Asset Management', href: '/#services' },
-      { label: 'Property Syndication', href: '/#syndication' },
+      { label: 'The HROK Method', href: '/#method' },
+      { label: 'AXVORI Intelligence', href: '/#axvori' },
+      { label: 'MSHEE Performance', href: '/#mshee' },
+      { label: 'Syndication', href: '/#syndication' },
     ],
   },
   {
-    heading: 'Platform',
+    heading: 'Engage',
     links: [
-      { label: 'AXVORI Intelligence', href: '/#axvori' },
-      { label: 'MSHEE Mortgage', href: '/#mshee' },
+      { label: 'Investor Relations', href: '/#investors' },
+      { label: 'Live Mandates', href: '/#opportunities' },
       { label: 'Contact', href: '/#contact' },
     ],
   },
