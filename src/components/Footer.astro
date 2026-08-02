@@ -14,8 +14,8 @@ const year = new Date().getFullYear();
     <div class="footer__brand">
       <Logo />
       <p class="footer__statement">
-        The property decision intelligence company. We determine the highest-value
-        use of an asset — then finance, execute and manage it.
+        Property Decision Intelligence &amp; Owner’s Advisory. We determine the
+        highest-value use of an asset — then finance, execute and manage it.
       </p>
       <div class="footer__social">
         <a href={social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -46,7 +46,14 @@ const year = new Date().getFullYear();
   </div>
 
   <div class="container footer__bottom">
-    <p class="footer__legal">© {year} {site.legalName}. All rights reserved.</p>
+    <div class="footer__legal-group">
+      <p class="footer__legal">© {year} {site.legalName}. All rights reserved.</p>
+      <nav class="footer__legal-links" aria-label="Legal">
+        <a href="/governance">Governance</a>
+        <a href="/legal/privacy-policy">Privacy Policy</a>
+        <a href="/legal/terms-of-use">Terms of Use</a>
+      </nav>
+    </div>
     <a class="footer__ecosystem" href={parentHoldings.url} target="_blank" rel="noopener noreferrer">
       An {parentHoldings.label} company <span aria-hidden="true">↗</span>
     </a>
@@ -120,6 +127,10 @@ const year = new Date().getFullYear();
     text-transform: uppercase;
     color: var(--text-faint);
   }
+  .footer__legal-group { display: flex; align-items: center; gap: var(--space-5); flex-wrap: wrap; }
+  .footer__legal-links { display: flex; gap: var(--space-5); }
+  .footer__legal-links a { transition: color var(--duration-base); }
+  .footer__legal-links a:hover { color: var(--gold); }
   .footer__ecosystem { transition: color var(--duration-base); }
   .footer__ecosystem:hover { color: var(--gold); }
 

@@ -1,10 +1,10 @@
 ---
 /**
- * Proof — real client work, placed BEFORE the methodology. People
- * trust evidence before process. The flagship (Mikocheni B) gets the
- * full treatment via CaseStudyCard; Diana and Angela are shown as
- * supporting demonstrations of HROK's thinking. Links to the full
- * case-studies page for detail.
+ * Proof — completed, verified client work, placed BEFORE the
+ * methodology. People trust evidence before process. The flagship
+ * project gets the teaser treatment via CaseStudyCard; any additional
+ * completed projects render as supporting cards. Links to the full
+ * institutional report on the case-studies page.
  *
  * Reuses existing components and tokens — no new visual identity.
  */
@@ -23,27 +23,29 @@ const supporting = caseStudies.filter((c) => c.slug !== flagship.slug).slice(0, 
       id="proof-title"
       eyebrow="The Evidence"
       heading="Proof, before <em>process</em>"
-      intro="These are real HROK engagements. In each, the value we created was not construction — it was identifying the highest-value strategy for the asset. They demonstrate our thinking; they are not marketing."
+      intro="A completed, verified HROK engagement. The value we created was not construction — it was identifying the highest-value strategy for the asset, then delivering it to an institutional standard."
     />
 
     <CaseStudyCard study={flagship} index={0} />
 
-    <ul class="proof__supporting">
-      {supporting.map((c) => (
-        <li class="proof__card reveal">
-          <span class="proof__loc data">{c.location}</span>
-          <h3 class="proof__name">{c.title}</h3>
-          <p class="proof__headline">{c.headline}</p>
-          <p class="proof__rec">
-            <span class="proof__rec-label">Recommendation</span>
-            <span class="proof__rec-value">{c.recommendation}</span>
-          </p>
-        </li>
-      ))}
-    </ul>
+    {supporting.length > 0 && (
+      <ul class="proof__supporting">
+        {supporting.map((c) => (
+          <li class="proof__card reveal">
+            <span class="proof__loc data">{c.location}</span>
+            <h3 class="proof__name">{c.title}</h3>
+            <p class="proof__headline">{c.headline}</p>
+            <p class="proof__rec">
+              <span class="proof__rec-label">Recommendation</span>
+              <span class="proof__rec-value">{c.recommendation}</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    )}
 
     <div class="proof__cta reveal reveal-delay-1">
-      <Button href="/case-studies" variant="link">Read the full case studies</Button>
+      <Button href="/case-studies" variant="link">Read the full report</Button>
     </div>
   </div>
 </section>

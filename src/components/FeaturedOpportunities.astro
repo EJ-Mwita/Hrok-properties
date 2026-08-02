@@ -1,9 +1,9 @@
 ---
 /**
- * Featured Investment Opportunities — a curated shortlist of live
- * deals. Cards use separate, lazy-loaded image files under
- * /public/images/opportunities. This section will later be powered
- * by the Investor Dashboard module without changing the markup.
+ * Indicative Mandates (Executive Decision 001) — illustrates the TYPES
+ * of property opportunities HROK assesses or sources. No performance
+ * figures, no implied returns, not an investment offer. Cards use
+ * separate, lazy-loaded image files under /public/images/opportunities.
  */
 import SectionHeader from '@components/SectionHeader.astro';
 import Button from '@components/Button.astro';
@@ -15,12 +15,12 @@ import { opportunities } from '@data/opportunities';
     <div class="opp__head">
       <SectionHeader
         id="opp-title"
-        eyebrow="Live Mandates"
-        heading="Assets we have <em>discovered</em>"
-        intro="A selection of opportunities sourced and diagnosed through the HROK Method — each with a defined highest-value strategy and open to co-investment."
+        eyebrow="Indicative Mandates"
+        heading="The kind of assets we <em>assess</em>"
+        intro="Indicative Mandates illustrate the types of property opportunities HROK is currently assessing or sourcing. They demonstrate our asset optimisation methodology and should not be interpreted as investment offers, guarantees of performance or invitations to invest."
       />
       <div class="opp__head-cta reveal reveal-delay-2">
-        <Button href="/#investors" variant="link">Request the full pipeline</Button>
+        <Button href="/investor-relations" variant="link">Speak to our team</Button>
       </div>
     </div>
 
@@ -29,17 +29,11 @@ import { opportunities } from '@data/opportunities';
         <li class:list={['opp-card', 'reveal', `reveal-delay-${Math.min(i, 3)}`]}>
           <div class="opp-card__media">
             <img src={o.image} alt={`${o.name}, ${o.location}`} loading="lazy" decoding="async" width="640" height="420" />
-            <span class:list={['opp-card__status', `is-${o.status.toLowerCase().replace(/\s+/g, '-')}`]}>{o.status}</span>
           </div>
           <div class="opp-card__body">
             <span class="opp-card__loc data">{o.location}</span>
             <h3 class="opp-card__name">{o.name}</h3>
             <p class="opp-card__summary">{o.summary}</p>
-            <dl class="opp-card__stats">
-              <div><dt>Target yield</dt><dd class="data">{o.targetYield}</dd></div>
-              <div><dt>Hold</dt><dd class="data">{o.holdPeriod}</dd></div>
-              <div><dt>Minimum</dt><dd class="data">{o.minimum}</dd></div>
-            </dl>
             <span class="opp-card__use">{o.useClass}</span>
           </div>
         </li>
@@ -72,23 +66,6 @@ import { opportunities } from '@data/opportunities';
   .opp-card:hover { border-color: var(--gold-line); transform: translateY(-4px); }
   .opp-card__media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
   .opp-card__media img { width: 100%; height: 100%; object-fit: cover; }
-  .opp-card__status {
-    position: absolute;
-    top: var(--space-4);
-    left: var(--space-4);
-    font-family: var(--font-mono);
-    font-size: var(--text-2xs);
-    letter-spacing: var(--tracking-wide);
-    text-transform: uppercase;
-    padding: var(--space-2) var(--space-3);
-    border-radius: var(--radius-sm);
-    background: color-mix(in srgb, var(--abyss) 70%, transparent);
-    backdrop-filter: blur(6px);
-    border: 1px solid var(--border-strong);
-    color: var(--text-secondary);
-  }
-  .opp-card__status.is-open { color: var(--positive); border-color: color-mix(in srgb, var(--positive) 40%, transparent); }
-  .opp-card__status.is-structuring { color: var(--gold); border-color: var(--gold-line); }
   .opp-card__body { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-3); }
   .opp-card__loc {
     font-size: var(--text-2xs);
@@ -98,21 +75,6 @@ import { opportunities } from '@data/opportunities';
   }
   .opp-card__name { font-size: var(--text-lg); color: var(--text-primary); }
   .opp-card__summary { font-size: var(--text-sm); color: var(--text-muted); line-height: var(--leading-normal); }
-  .opp-card__stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--space-3);
-    margin-top: var(--space-3);
-    padding-top: var(--space-4);
-    border-top: 1px solid var(--hairline);
-  }
-  .opp-card__stats dt {
-    font-size: var(--text-2xs);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    color: var(--text-faint);
-  }
-  .opp-card__stats dd { font-size: var(--text-md); color: var(--gold); margin-top: 2px; }
   .opp-card__use {
     margin-top: var(--space-2);
     font-family: var(--font-mono);

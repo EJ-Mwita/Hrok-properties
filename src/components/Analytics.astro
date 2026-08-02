@@ -1,0 +1,14 @@
+---
+/**
+ * Analytics — privacy-first, cookieless analytics (Plausible). Emits the
+ * tracking script ONLY when PUBLIC_PLAUSIBLE_DOMAIN is set, so the site
+ * runs cleanly with no analytics configured and needs no cookie-consent
+ * banner (no personal data, no cookies). Swap the provider here if the
+ * business standardises on a different, equally privacy-respecting tool.
+ */
+const domain = import.meta.env.PUBLIC_PLAUSIBLE_DOMAIN;
+const src = import.meta.env.PUBLIC_PLAUSIBLE_SRC || 'https://plausible.io/js/script.js';
+---
+{domain && (
+  <script is:inline defer data-domain={domain} src={src}></script>
+)}

@@ -1,16 +1,19 @@
 ---
 /**
- * AXVORI Intelligence Platform — flagship land & valuation engine.
- * Thin wrapper over the shared PlatformFeature layout; the anchor for
- * the future AXVORI GIS / valuation / title modules.
+ * AXVORI — land & valuation intelligence. Per Executive Decision 002,
+ * public copy describes CURRENT capability only: Ministry of Lands
+ * 2023 & 2024 indicative land values, property location intelligence,
+ * evidence-based valuation support and Highest & Best Use decision
+ * support. Future modules appear ONLY under the clearly-labelled
+ * roadmap note. Thin wrapper over the shared PlatformFeature layout.
  */
 import PlatformFeature from '@components/PlatformFeature.astro';
 
 const capabilities = [
-  'Determines the Highest & Best Use of any asset',
-  'Tests every viable strategy against real market demand',
-  'Calibrated to Ministry of Lands 2023 reference pricing',
-  'Confidence-scored, evidence-led recommendations',
+  'Ministry of Lands 2023 & 2024 indicative land values',
+  'Property location intelligence',
+  'Evidence-based valuation support',
+  'Highest & Best Use decision support',
 ];
 ---
 
@@ -18,11 +21,11 @@ const capabilities = [
   id="axvori"
   accent="intel"
   background="abyss-void"
-  eyebrow="AXVORI · The Intelligence Engine"
-  heading="The engine behind every <em>recommendation</em>"
-  lede="AXVORI is not a search tool. It is the intelligence engine behind every HROK decision — applying the HROK Decision Framework™ to test an asset against every viable use and answer one question: if this property belonged to HROK, what would we do with it?"
+  eyebrow="AXVORI · Land & Valuation Intelligence"
+  heading="Evidence for every <em>valuation</em>"
+  lede="AXVORI is HROK's land and valuation intelligence layer. It brings together the Ministry of Lands 2023 and 2024 indicative land values with property location intelligence and evidence-based valuation — the evidence base that supports Highest & Best Use decisions."
   capabilities={capabilities}
   cta={{ href: '/#contact', label: 'Request an assessment' }}
-  futureNote="Modules in roadmap · GIS · Title Intelligence · Market Analytics"
-  image={{ src: '/images/platform/axvori-console.svg', alt: 'AXVORI decision console showing a Highest & Best Use analysis with confidence score', width: 720, height: 560 }}
+  futureNote="On the roadmap · GIS · Title Intelligence · Market Analytics"
+  image={{ src: '/images/platform/axvori-console.svg', alt: 'AXVORI land & valuation intelligence console showing indicative land values by zone', width: 720, height: 560 }}
 />

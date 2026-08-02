@@ -7,11 +7,11 @@
 export const site = {
   name: 'HROK Properties',
   legalName: 'HROK Properties Limited',
-  tagline: 'Property Decision Intelligence',
+  tagline: 'Property Decision Intelligence & Owner’s Advisory',
   domain: 'hrokproperties.com',
   url: 'https://hrokproperties.com',
   description:
-    'HROK Properties is a property performance company. We help owners and investors discover the highest-value strategy for every real estate asset — through evidence-based analysis and disciplined execution.',
+    'HROK Properties is a Property Decision Intelligence & Owner’s Advisory firm. We help owners and investors discover the highest-value strategy for every real estate asset — through evidence-based analysis and disciplined execution.',
   locale: 'en',
   foundingYear: 2024,
   headquarters: 'Dar es Salaam, Tanzania',
@@ -44,7 +44,7 @@ export const primaryNav: NavLink[] = [
   { label: 'AXVORI', href: '/#axvori' },
   { label: 'MSHEE', href: '/#mshee' },
   { label: 'Case Studies', href: '/case-studies' },
-  { label: 'Investors', href: '/#investors' },
+  { label: 'Investors', href: '/investor-relations' },
 ];
 
 export const footerNav: { heading: string; links: NavLink[] }[] = [
@@ -54,7 +54,8 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
       { label: 'About', href: '/#about' },
       { label: 'Why HROK', href: '/#why' },
       { label: 'Case Studies', href: '/case-studies' },
-      { label: 'Investor Relations', href: '/#investors' },
+      { label: 'Investor Relations', href: '/investor-relations' },
+      { label: 'Governance', href: '/governance' },
     ],
   },
   {
@@ -69,7 +70,7 @@ export const footerNav: { heading: string; links: NavLink[] }[] = [
   {
     heading: 'Engage',
     links: [
-      { label: 'Investor Relations', href: '/#investors' },
+      { label: 'Investor Relations', href: '/investor-relations' },
       { label: 'Live Mandates', href: '/#opportunities' },
       { label: 'Contact', href: '/#contact' },
     ],

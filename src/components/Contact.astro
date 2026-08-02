@@ -1,11 +1,16 @@
 ---
 /**
- * Contact — the closing conversion section. An accessible enquiry
- * form (progressively enhanced; posts nowhere until a form endpoint
- * is wired) alongside direct contact channels. Form handling is a
- * future module; the markup is endpoint-agnostic.
+ * Contact — the closing enquiry section. An accessible, progressively
+ * enhanced form alongside direct contact channels. The submission
+ * endpoint is configured via env (Formspree ID or a custom endpoint);
+ * with an endpoint set the form posts real enquiries, and without one
+ * it degrades to a graceful confirmation (safe for staging).
  */
 import { contact, site } from '@data/site';
+
+const customEndpoint = import.meta.env.PUBLIC_CONTACT_ENDPOINT;
+const formspreeId = import.meta.env.PUBLIC_FORMSPREE_ID;
+const endpoint = customEndpoint || (formspreeId ? `https://formspree.io/f/${formspreeId}` : '');
 ---
 
 <section class="section" id="contact" aria-labelledby="contact-title">
@@ -41,7 +46,14 @@ import { contact, site } from '@data/site';
       </ul>
     </div>
 
-    <form class="contact__form reveal reveal-delay-1" data-contact-form novalidate>
+    <form
+      class="contact__form reveal reveal-delay-1"
+      data-contact-form
+      data-endpoint={endpoint}
+      action={endpoint || undefined}
+      method="POST"
+      novalidate
+    >
       <div class="field">
         <label for="c-name">Full name</label>
         <input id="c-name" name="name" type="text" autocomplete="name" required />
@@ -135,25 +147,54 @@ import { contact, site } from '@data/site';
 </style>
 
 <script>
-  // Component-scoped, endpoint-agnostic form handling. Validates and
-  // gives feedback; a real submission endpoint (Formspree / custom
-  // API / serverless) plugs in here as a future module.
+  // Component-scoped form handling. Validates, then submits to the
+  // configured endpoint (data-endpoint, set from env at build time) via
+  // fetch; with no endpoint it degrades to a graceful confirmation.
   function initContactForm() {
     const form = document.querySelector<HTMLFormElement>('[data-contact-form]');
     const note = document.querySelector<HTMLParagraphElement>('[data-form-note]');
     if (!form || !note) return;
+    const endpoint = form.getAttribute('data-endpoint') || '';
+    const submitBtn = form.querySelector<HTMLButtonElement>('[type="submit"]');
 
-    form.addEventListener('submit', (e) => {
+    const set = (color: string, msg: string) => {
+      note.style.color = color;
+      note.textContent = msg;
+    };
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!form.checkValidity()) {
-        note.style.color = 'var(--danger)';
-        note.textContent = 'Please complete the required fields.';
+        set('var(--danger)', 'Please complete the required fields.');
         form.reportValidity();
         return;
       }
-      note.style.color = 'var(--intel-bright)';
-      note.textContent = 'Thank you — your enquiry has been recorded. The team will respond shortly.';
-      form.reset();
+
+      if (!endpoint) {
+        set('var(--intel-bright)', 'Thank you — your enquiry has been recorded. The team will respond shortly.');
+        form.reset();
+        return;
+      }
+
+      submitBtn && (submitBtn.disabled = true);
+      set('var(--text-muted)', 'Sending…');
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(form),
+        });
+        if (res.ok) {
+          set('var(--intel-bright)', 'Thank you — your enquiry has been sent. The team will respond shortly.');
+          form.reset();
+        } else {
+          set('var(--danger)', 'Something went wrong. Please email us directly.');
+        }
+      } catch {
+        set('var(--danger)', 'Network error. Please email us directly.');
+      } finally {
+        submitBtn && (submitBtn.disabled = false);
+      }
     });
   }
   initContactForm();

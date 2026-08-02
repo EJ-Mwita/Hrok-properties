@@ -1,0 +1,118 @@
+---
+/**
+ * Investor Relations — the dedicated capital-partner page. Builds on the
+ * homepage Investor Relations section into a full page: thesis, how we
+ * engage, track record, and a direct contact route. Reuses existing
+ * components and the frozen design system.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SectionHeader from '@components/SectionHeader.astro';
+import StatBlock from '@components/StatBlock.astro';
+import Button from '@components/Button.astro';
+import { site, contact } from '@data/site';
+import { metrics } from '@data/whyHrok';
+
+const pillars = [
+  { title: 'Evidence-led underwriting', body: 'Every opportunity is diagnosed through the HROK Decision Framework™ before a shilling of capital is committed.' },
+  { title: 'Aligned incentives', body: 'HROK invests alongside its partners and is accountable to the returns of the strategy it recommends.' },
+  { title: 'Transparent reporting', body: 'Performance is measured and reported through MSHEE across the life of the asset — revenue, occupancy, yield, ROI.' },
+];
+
+const journey = ['Source', 'Due Diligence', 'Highest & Best Use', 'Acquisition', 'Lender Matching', 'Implementation', 'Performance Monitoring'];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: 'Investor Relations — HROK Properties',
+  description: 'Partner with HROK Properties for disciplined, evidence-led exposure to Tanzanian real estate.',
+  url: `${site.url}/investor-relations`,
+};
+---
+
+<BaseLayout
+  title="Investor Relations"
+  description="Partner with HROK Properties for disciplined, evidence-led exposure to one of Africa’s most compelling property markets."
+  path="/investor-relations"
+  schemas={[schema]}
+>
+  <section class="section">
+    <div class="container">
+      <SectionHeader
+        as="h1"
+        eyebrow="Investor Relations"
+        heading="Build long-term value in <em>Tanzanian real estate</em>"
+        intro="HROK Properties partners with private investors, family offices and institutions seeking disciplined, evidence-led exposure to the Tanzanian property market — underwritten through a documented, repeatable methodology with measurable, reported outcomes."
+      />
+      <div class="ir-cta reveal reveal-delay-1">
+        <Button href="/#contact" variant="primary">Request investor access</Button>
+        <Button href="/case-studies" variant="ghost">See our track record</Button>
+      </div>
+    </div>
+  </section>
+
+  <hr class="hairline" />
+
+  <section class="section section--tight">
+    <div class="container">
+      <SectionHeader eyebrow="The Case" heading="Why partner with <em>HROK</em>" />
+      <ul class="ir-pillars">
+        {pillars.map((p, i) => (
+          <li class:list={['ir-pillar', 'reveal', `reveal-delay-${Math.min(i, 3)}`]}>
+            <h3>{p.title}</h3>
+            <p>{p.body}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="ir-metrics reveal"><StatBlock metrics={metrics} /></div>
+    </div>
+  </section>
+
+  <hr class="hairline" />
+
+  <section class="section section--tight">
+    <div class="container">
+      <SectionHeader eyebrow="How we engage" heading="One accountable <em>lifecycle</em>" intro="HROK stays with the asset from sourcing to sustained performance, so nothing falls between advisers." />
+      <ol class="ir-journey reveal">
+        {journey.map((step, i) => (
+          <li><span class="data">{String(i + 1).padStart(2, '0')}</span>{step}</li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <hr class="hairline" />
+
+  <section class="section">
+    <div class="container container--narrow ir-contact reveal">
+      <SectionHeader align="center" eyebrow="Investor Enquiries" heading="Start a <em>conversation</em>" />
+      <p class="lede">
+        Request our current pipeline and investment memoranda, or speak with the
+        HROK Properties capital team directly.
+      </p>
+      <p class="ir-contact__email">
+        <a href={`mailto:${contact.investors}`}>{contact.investors}</a>
+      </p>
+      <div class="ir-cta ir-cta--center">
+        <Button href="/#contact" variant="primary">Request investor access</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ir-cta { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-top: var(--space-7); }
+  .ir-cta--center { justify-content: center; margin-top: var(--space-6); }
+  .ir-pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-6); }
+  .ir-pillar { padding: var(--space-6); border: 1px solid var(--border); background: var(--deep); }
+  .ir-pillar h3 { font-size: var(--text-lg); color: var(--text-primary); }
+  .ir-pillar p { margin-top: var(--space-4); font-size: var(--text-sm); color: var(--text-muted); line-height: var(--leading-loose); }
+  .ir-metrics { margin-top: var(--space-7); }
+  .ir-journey { display: flex; flex-wrap: wrap; gap: var(--space-5); margin-top: var(--space-4); }
+  .ir-journey li { display: flex; flex-direction: column; gap: var(--space-2); font-family: var(--font-serif); font-size: var(--text-md); color: var(--text-primary); min-width: 150px; padding-left: var(--space-5); border-left: 2px solid var(--gold-line); }
+  .ir-journey span { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--gold); }
+  .ir-contact { text-align: center; }
+  .ir-contact .lede { margin-top: var(--space-5); }
+  .ir-contact__email { margin-top: var(--space-5); font-family: var(--font-serif); font-size: var(--text-lg); }
+  .ir-contact__email a { color: var(--gold); }
+  @media (max-width: 820px) { .ir-pillars { grid-template-columns: 1fr; } }
+</style>

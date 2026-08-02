@@ -7,7 +7,7 @@
  *
  * Runs via the `postbuild` npm script, after Astro emits dist/.
  */
-import { readdirSync, statSync, writeFileSync, existsSync } from 'node:fs';
+import { readdirSync, statSync, writeFileSync, existsSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join, relative, sep, dirname } from 'node:path';
 
@@ -38,7 +38,12 @@ function toUrl(file) {
   return rel ? `${SITE_URL}/${rel}` : SITE_URL;
 }
 
+// Exclude the 404 and any page marked noindex — a sitemap must never
+// list a noindex URL (Search Console flags "Submitted URL marked
+// noindex"). noindex pages (e.g. unpublished reports) are intentional
+// but must stay out of the sitemap.
 const urls = findPages(distDir)
+  .filter((file) => !readFileSync(file, 'utf-8').includes('name="robots" content="noindex'))
   .map(toUrl)
   .filter((u) => !u.includes('/404'))
   .sort();

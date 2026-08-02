@@ -8,6 +8,7 @@
 import '@styles/global.css';
 import Navigation from '@components/Navigation.astro';
 import Footer from '@components/Footer.astro';
+import Analytics from '@components/Analytics.astro';
 import { site } from '@data/site';
 import { pageTitle, canonical, absoluteUrl, organizationSchema, webPageSchema, type PageSeo } from '@lib/seo';
 
@@ -80,6 +81,8 @@ const graphs = [organizationSchema(), webPageSchema({ title, description, path }
         .reveal { opacity: 1 !important; transform: none !important; }
       </style>
     </noscript>
+
+    <Analytics />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

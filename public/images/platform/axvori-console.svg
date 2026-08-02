@@ -11,15 +11,15 @@
   <circle cx="24" cy="22" r="5" fill="#17b9a3"/>
   <circle cx="44" cy="22" r="5" fill="#243d62"/>
   <circle cx="64" cy="22" r="5" fill="#243d62"/>
-  <text x="360" y="27" text-anchor="middle" font-family="'Space Mono', monospace" font-size="12" letter-spacing="3" fill="#17b9a3">AXVORI · VALUATION ENGINE</text>
+  <text x="360" y="27" text-anchor="middle" font-family="'Space Mono', monospace" font-size="12" letter-spacing="3" fill="#17b9a3">AXVORI · LAND & VALUATION INTELLIGENCE</text>
   <!-- valuation card -->
   <rect x="40" y="76" width="360" height="180" rx="10" fill="#0a1420" stroke="#17b9a3" stroke-opacity="0.3"/>
   <text x="64" y="112" font-family="'Space Mono', monospace" font-size="11" letter-spacing="2" fill="#5e6a7c">ZONE · MASAKI · RESIDENTIAL</text>
   <text x="64" y="164" font-family="Georgia, serif" font-size="40" fill="#c9a84c">TZS 1,010,000</text>
-  <text x="64" y="188" font-family="'Space Mono', monospace" font-size="11" fill="#97917f">per m² · MoL 2023 calibrated</text>
+  <text x="64" y="188" font-family="'Space Mono', monospace" font-size="11" fill="#97917f">per m² · MoL 2023–2024 indicative</text>
   <rect x="64" y="210" width="240" height="6" rx="3" fill="#142540"/>
   <rect x="64" y="210" width="216" height="6" rx="3" fill="#17b9a3"/>
-  <text x="316" y="216" font-family="'Space Mono', monospace" font-size="11" fill="#22e0c6">92% CONF</text>
+  <text x="316" y="216" font-family="'Space Mono', monospace" font-size="11" fill="#22e0c6">INDICATIVE</text>
   <!-- side metrics -->
   <g font-family="'Space Mono', monospace">
     <rect x="420" y="76" width="260" height="84" rx="10" fill="#0a1420" stroke="#ffffff" stroke-opacity="0.06"/>

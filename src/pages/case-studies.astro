@@ -1,56 +1,44 @@
 ---
 /**
- * Case Studies — the dedicated home for transformation projects
- * (replacing the old homepage Before & After gallery). Driven by
- * @data/caseStudies; add a project by adding one entry there.
+ * Case Studies — the public record of completed, verified HROK work.
+ * Currently one flagship project, rendered as a full institutional
+ * asset-optimisation report. Additional completed projects are added
+ * by appending to @data/caseStudies; this page renders each through
+ * the reusable ProjectReport component.
  */
 import BaseLayout from '@layouts/BaseLayout.astro';
-import SectionHeader from '@components/SectionHeader.astro';
-import CaseStudyCard from '@components/CaseStudyCard.astro';
+import ProjectReport from '@components/ProjectReport.astro';
 import Button from '@components/Button.astro';
 import { caseStudies } from '@data/caseStudies';
 
+const flagship = caseStudies.find((c) => c.flagship) ?? caseStudies[0];
+
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: 'Case Studies — HROK Properties',
-  hasPart: caseStudies.map((c) => ({
-    '@type': 'CreativeWork',
-    name: c.title,
-    about: c.discipline,
-    locationCreated: c.location,
-  })),
+  '@type': 'CreativeWork',
+  name: flagship.title,
+  about: flagship.discipline,
+  locationCreated: flagship.location,
+  creator: { '@type': 'Organization', name: flagship.developer ?? 'HROK Properties' },
 };
 ---
 
 <BaseLayout
   title="Case Studies"
-  description="Real estate transformation projects by HROK Properties — asset optimisation, valuation and hospitality turnarounds across Tanzania, with measurable outcomes."
+  description="The Mary Rhobi Residence Optimisation Project — a completed HROK Properties asset optimisation in Mikocheni B, Dar es Salaam, with a 140.7% return on investment and TZS 380,000,000 of value created."
   path="/case-studies"
   schemas={[schema]}
 >
-  <section class="section case-intro">
-    <div class="container container--narrow">
-      <SectionHeader
-        as="h1"
-        align="center"
-        eyebrow="Case Studies"
-        heading="The decision was the <em>product</em>"
-        intro="Real HROK engagements. In each, the value we created was not construction — it was identifying the highest-value strategy for the asset. Mikocheni B is our flagship asset optimisation project."
-      />
-    </div>
-  </section>
-
-  <section class="section--tight">
+  <section class="section">
     <div class="container">
-      {caseStudies.map((study, i) => <CaseStudyCard study={study} index={i} />)}
+      <ProjectReport study={flagship} />
     </div>
   </section>
 
   <section class="section case-cta">
     <div class="container container--narrow case-cta__inner reveal">
-      <h2 class="case-cta__title">Not sure what your property <em>should become?</em></h2>
-      <p class="lede">That is precisely the question HROK exists to answer. Start with an evidence-based assessment.</p>
+      <h2 class="case-cta__title">Have an asset that could <em>perform better?</em></h2>
+      <p class="lede">Start with an evidence-based assessment from the HROK Properties team.</p>
       <div class="case-cta__actions">
         <Button href="/#contact" variant="primary">Request an assessment</Button>
         <Button href="/#method" variant="ghost">See the HROK Method</Button>
@@ -60,7 +48,6 @@ const schema = {
 </BaseLayout>
 
 <style>
-  .case-intro { padding-bottom: var(--space-6); }
   .case-cta { border-top: 1px solid var(--border); }
   .case-cta__inner { text-align: center; }
   .case-cta__title { font-size: var(--text-2xl); margin-bottom: var(--space-4); }

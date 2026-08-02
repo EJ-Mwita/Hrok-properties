@@ -1,7 +1,11 @@
 /**
- * opportunities.ts — featured investment opportunities.
- * A curated shortlist surfaced on the homepage. The full pipeline
- * will later be served from the Investor Dashboard module.
+ * opportunities.ts — Indicative Mandates.
+ *
+ * Per Executive Decision 001: this section illustrates the TYPES of
+ * property opportunities HROK assesses or sources. It carries NO target
+ * yields, projected returns or numerical investment-performance figures,
+ * and implies no expected returns or investment offer. Only completed
+ * projects (see caseStudies.ts) may display realised financial outcomes.
  * Image paths point to real files under /public/images/opportunities.
  */
 
@@ -10,10 +14,6 @@ export type Opportunity = {
   name: string;
   location: string;
   useClass: string;
-  status: 'Open' | 'Structuring' | 'Fully Subscribed';
-  targetYield: string;
-  holdPeriod: string;
-  minimum: string;
   summary: string;
   image: string;
 };
@@ -24,12 +24,8 @@ export const opportunities: Opportunity[] = [
     name: 'Masaki Waterfront Mixed-Use',
     location: 'Masaki, Dar es Salaam',
     useClass: 'Commercial · Residential',
-    status: 'Open',
-    targetYield: '18.5%',
-    holdPeriod: '5 yrs',
-    minimum: 'TZS 250M',
     summary:
-      'Repositioning of a prime peninsula asset into a Grade-A mixed-use address on the Msasani waterfront.',
+      'Repositioning of a peninsula asset to a mixed-use configuration, assessed through the HROK Decision Framework™.',
     image: '/images/opportunities/masaki.svg',
   },
   {
@@ -37,12 +33,8 @@ export const opportunities: Opportunity[] = [
     name: 'Bagamoyo Corridor Logistics Park',
     location: 'Bagamoyo Road, Dar es Salaam',
     useClass: 'Industrial · Logistics',
-    status: 'Structuring',
-    targetYield: '21.0%',
-    holdPeriod: '7 yrs',
-    minimum: 'TZS 500M',
     summary:
-      'Institutional logistics platform positioned on Tanzania’s fastest-appreciating industrial corridor.',
+      'A logistics platform on an established industrial corridor, under assessment and due diligence.',
     image: '/images/opportunities/bagamoyo.svg',
   },
   {
@@ -50,12 +42,8 @@ export const opportunities: Opportunity[] = [
     name: 'Dodoma Capital District Residences',
     location: 'Dodoma',
     useClass: 'Residential',
-    status: 'Open',
-    targetYield: '16.2%',
-    holdPeriod: '6 yrs',
-    minimum: 'TZS 150M',
     summary:
-      'Managed residential portfolio serving sustained demand from the relocated national capital.',
+      'A managed residential portfolio addressing accommodation demand in the national capital.',
     image: '/images/opportunities/dodoma.svg',
   },
 ];
