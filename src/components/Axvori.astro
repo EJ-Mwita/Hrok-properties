@@ -1,0 +1,31 @@
+---
+/**
+ * AXVORI — land & valuation intelligence. Per Executive Decision 002,
+ * public copy describes CURRENT capability only: Ministry of Lands
+ * 2023 & 2024 indicative land values, property location intelligence,
+ * evidence-based valuation support and Highest & Best Use decision
+ * support. Future modules appear ONLY under the clearly-labelled
+ * roadmap note. Thin wrapper over the shared PlatformFeature layout.
+ */
+import PlatformFeature from '@components/PlatformFeature.astro';
+
+const capabilities = [
+  'Ministry of Lands 2023 & 2024 indicative land values',
+  'Property location intelligence',
+  'Evidence-based valuation support',
+  'Highest & Best Use decision support',
+];
+---
+
+<PlatformFeature
+  id="axvori"
+  accent="intel"
+  background="abyss-void"
+  eyebrow="AXVORI · Land & Valuation Intelligence"
+  heading="Evidence for every <em>valuation</em>"
+  lede="AXVORI is HROK's land and valuation intelligence layer. It brings together the Ministry of Lands 2023 and 2024 indicative land values with property location intelligence and evidence-based valuation — the evidence base that supports Highest & Best Use decisions."
+  capabilities={capabilities}
+  cta={{ href: '/#contact', label: 'Request an assessment' }}
+  futureNote="On the roadmap · GIS · Title Intelligence · Market Analytics"
+  image={{ src: '/images/platform/axvori-console.svg', alt: 'AXVORI land & valuation intelligence console showing indicative land values by zone', width: 720, height: 560 }}
+/>

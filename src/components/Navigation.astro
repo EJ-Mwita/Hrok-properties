@@ -1,0 +1,207 @@
+---
+/**
+ * Navigation — fixed institutional top bar with the HROK wordmark,
+ * primary links, a persistent CTA, and an accessible mobile menu.
+ * The menu behaviour is component-scoped JS (below), initialised
+ * once per page.
+ */
+import Logo from '@components/Logo.astro';
+import { primaryNav, parentHoldings } from '@data/site';
+---
+
+<a class="ecosystem-bar" href={parentHoldings.url} target="_blank" rel="noopener noreferrer">
+  <span>An {parentHoldings.label} company</span>
+  <span aria-hidden="true">↗</span>
+</a>
+
+<header class="nav" data-nav>
+  <div class="container nav__inner">
+    <a class="nav__brand" href="/" aria-label={`${'HROK Properties'} home`}>
+      <Logo />
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      {primaryNav.map((link) => (
+        <a class="nav__link" href={link.href}>{link.label}</a>
+      ))}
+    </nav>
+
+    <div class="nav__actions">
+      <a class="nav__cta" href="/#contact">Speak to us</a>
+      <button
+        class="nav__toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Open menu"
+        data-nav-toggle
+      >
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="nav__mobile" id="mobile-menu" data-nav-menu hidden>
+    <nav class="nav__mobile-links" aria-label="Mobile">
+      {primaryNav.map((link) => (
+        <a class="nav__mobile-link" href={link.href} data-nav-close>{link.label}</a>
+      ))}
+      <a class="nav__mobile-cta" href="/#contact" data-nav-close>Speak to us</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .ecosystem-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2);
+    background: var(--void);
+    border-bottom: 1px solid var(--hairline);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--text-faint);
+    transition: color var(--duration-base);
+  }
+  .ecosystem-bar:hover { color: var(--gold); }
+
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-nav);
+    background: color-mix(in srgb, var(--abyss) 82%, transparent);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    height: 4.75rem;
+  }
+  .nav__brand { flex-shrink: 0; }
+
+  .nav__links {
+    display: flex;
+    gap: var(--space-6);
+    margin-inline: auto;
+  }
+  .nav__link {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    position: relative;
+    padding-block: var(--space-2);
+    transition: color var(--duration-base);
+  }
+  .nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0;
+    height: 1px;
+    background: var(--gold);
+    transition: width var(--duration-base) var(--ease-out);
+  }
+  .nav__link:hover { color: var(--text-primary); }
+  .nav__link:hover::after { width: 100%; }
+
+  .nav__actions { display: flex; align-items: center; gap: var(--space-4); }
+  .nav__cta {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold-line);
+    padding: var(--space-3) var(--space-5);
+    border-radius: var(--radius-sm);
+    transition: background var(--duration-base), color var(--duration-base);
+  }
+  .nav__cta:hover { background: var(--gold); color: var(--text-on-gold); }
+
+  .nav__toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: var(--space-2);
+  }
+  .nav__toggle span {
+    width: 24px;
+    height: 1.5px;
+    background: var(--text-primary);
+    transition: transform var(--duration-base) var(--ease-out), opacity var(--duration-base);
+  }
+  .nav[data-open] .nav__toggle span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+  .nav[data-open] .nav__toggle span:nth-child(2) { opacity: 0; }
+  .nav[data-open] .nav__toggle span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+  .nav__mobile {
+    border-top: 1px solid var(--border);
+    background: var(--abyss);
+  }
+  .nav__mobile[hidden] { display: none; }
+  .nav__mobile-links {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-4) var(--gutter) var(--space-6);
+  }
+  .nav__mobile-link {
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--hairline);
+    color: var(--text-secondary);
+    font-size: var(--text-md);
+  }
+  .nav__mobile-link:hover { color: var(--gold); }
+  .nav__mobile-cta {
+    margin-top: var(--space-5);
+    text-align: center;
+    background: var(--gold);
+    color: var(--text-on-gold);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    padding: var(--space-4);
+    border-radius: var(--radius-sm);
+  }
+
+  @media (max-width: 940px) {
+    .nav__links, .nav__cta { display: none; }
+    .nav__toggle { display: flex; }
+  }
+</style>
+
+<script>
+  // Component-scoped mobile-menu controller.
+  function initNav() {
+    const nav = document.querySelector<HTMLElement>('[data-nav]');
+    const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+    const menu = document.querySelector<HTMLElement>('[data-nav-menu]');
+    if (!nav || !toggle || !menu) return;
+
+    const setOpen = (open: boolean) => {
+      nav.toggleAttribute('data-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.hidden = !open;
+      // Lock body scroll while the mobile menu overlay is open so
+      // underlying content doesn't scroll behind it.
+      document.body.style.overflow = open ? 'hidden' : '';
+    };
+
+    toggle.addEventListener('click', () => setOpen(menu.hidden));
+    menu.querySelectorAll('[data-nav-close]').forEach((el) =>
+      el.addEventListener('click', () => setOpen(false)),
+    );
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    });
+  }
+  initNav();
+</script>

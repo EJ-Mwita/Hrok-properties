@@ -1,0 +1,186 @@
+---
+/**
+ * ProjectEvidence — a curated evidence block (not a gallery), structured
+ * as the asset's investment transformation per Executive Management: an
+ * "Original Asset" group and an "Optimised Asset" group, each mixing
+ * photograph(s) and a walkthrough video. Deliberately compact so the
+ * evidence SUPPORTS the report — the Commercial Dashboard, Investment
+ * Outcome and Recommendation remain the primary focus.
+ *
+ * Fully data-driven from `evidence.groups`. Where a verified asset is not
+ * supplied (`supplied: false`), a labelled placeholder renders so the
+ * layout is stable. Supplied videos embed with `preload="metadata"`
+ * (native first frame, no autoload). Uses the existing design system
+ * only — no redesign.
+ */
+import type { ProjectEvidence } from '@data/caseStudies';
+interface Props {
+  evidence: ProjectEvidence;
+}
+const { evidence } = Astro.props;
+---
+
+<section class="evidence" aria-label="Project evidence">
+  <header class="evidence__head">
+    <span class="evidence__label">Project Evidence</span>
+    <p class="evidence__note">Verified before-and-after evidence, supplied by HROK Properties.</p>
+  </header>
+
+  {evidence.groups.map((group) => (
+    <div class="ev-group">
+      <div class="ev-group__head">
+        <span class="ev-group__label">{group.label}</span>
+        {group.note && <p class="ev-group__note">{group.note}</p>}
+      </div>
+
+      <div class="ev-group__grid">
+        {group.items.map((item) => (
+          <figure class="ev-item">
+            {item.kind === 'photo' ? (
+              item.supplied ? (
+                <img
+                  class="ev-item__media ev-item__media--photo"
+                  src={item.src}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                  width="720"
+                  height="540"
+                />
+              ) : (
+                <div class="ev-ph" role="img" aria-label={`${item.caption} — photograph to be supplied`}>
+                  <svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="4" y="12" width="40" height="30" rx="4" /><path d="M16 12l3-5h10l3 5" stroke-linejoin="round" /><circle cx="24" cy="27" r="8" />
+                  </svg>
+                  <span class="ev-ph__todo">Photograph to be supplied</span>
+                </div>
+              )
+            ) : (
+              item.supplied ? (
+                <video class="ev-item__media ev-item__media--video" controls preload="metadata" playsinline aria-label={item.caption}>
+                  <source src={item.src} />
+                </video>
+              ) : (
+                <div class="ev-ph ev-ph--video" role="img" aria-label={`${item.caption} — video to be supplied`}>
+                  <svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="24" cy="24" r="19" /><path d="M20 17l12 7-12 7z" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span class="ev-ph__todo">Walkthrough video to be supplied</span>
+                </div>
+              )
+            )}
+            <figcaption class="ev-item__cap">
+              <span class="ev-item__tag">{item.kind === 'video' ? 'Walkthrough' : 'Photograph'}</span>{item.caption}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  ))}
+</section>
+
+<style>
+  .evidence__head { margin-bottom: var(--space-6); }
+  .evidence__label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .evidence__note {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  /* Asset group — Original / Optimised */
+  .ev-group + .ev-group { margin-top: var(--space-7); }
+  .ev-group__head {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+    padding-bottom: var(--space-4);
+    margin-bottom: var(--space-5);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .ev-group__label {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--gold-dim);
+  }
+  .ev-group__note {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .ev-group__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: var(--space-5);
+  }
+
+  .ev-item {
+    border: 1px solid var(--border);
+    background: var(--deep);
+    overflow: hidden;
+  }
+  .ev-item__media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: var(--abyss);
+  }
+  /* Photographs fill the tile; walkthrough videos (mixed orientation)
+     are contained so the full frame is always visible. */
+  .ev-item__media--photo { object-fit: cover; }
+  .ev-item__media--video { object-fit: contain; }
+
+  /* Placeholder panel (photo + video) */
+  .ev-ph {
+    aspect-ratio: 4 / 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    color: var(--gold-dim);
+    background:
+      radial-gradient(120% 120% at 50% 40%, var(--gold-glow), transparent 60%),
+      var(--deep);
+  }
+  .ev-ph--video { color: var(--gold); }
+  .ev-ph__todo {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  .ev-item__cap {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-4) var(--space-5);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    border-top: 1px solid var(--hairline);
+  }
+  .ev-item__tag {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gold-dim);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 640px) {
+    .ev-group__grid { grid-template-columns: 1fr; }
+  }
+</style>

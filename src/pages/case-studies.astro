@@ -1,0 +1,61 @@
+---
+/**
+ * Case Studies — the public record of completed, verified HROK work.
+ * Currently one flagship project, rendered as a full institutional
+ * asset-optimisation report. Additional completed projects are added
+ * by appending to @data/caseStudies; this page renders each through
+ * the reusable ProjectReport component.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ProjectReport from '@components/ProjectReport.astro';
+import Button from '@components/Button.astro';
+import { caseStudies } from '@data/caseStudies';
+
+const flagship = caseStudies.find((c) => c.flagship) ?? caseStudies[0];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWork',
+  name: flagship.title,
+  about: flagship.discipline,
+  locationCreated: flagship.location,
+  creator: { '@type': 'Organization', name: flagship.developer ?? 'HROK Properties' },
+};
+---
+
+<BaseLayout
+  title="Case Studies"
+  description="The Mary Rhobi Residence Optimisation Project — a completed HROK Properties asset optimisation in Mikocheni B, Dar es Salaam, with a 140.7% return on investment and TZS 380,000,000 of value created."
+  path="/case-studies"
+  schemas={[schema]}
+>
+  <section class="section">
+    <div class="container">
+      <ProjectReport study={flagship} />
+    </div>
+  </section>
+
+  <section class="section case-cta">
+    <div class="container container--narrow case-cta__inner reveal">
+      <h2 class="case-cta__title">Have an asset that could <em>perform better?</em></h2>
+      <p class="lede">Start with an evidence-based assessment from the HROK Properties team.</p>
+      <div class="case-cta__actions">
+        <Button href="/#contact" variant="primary">Request an assessment</Button>
+        <Button href="/#method" variant="ghost">See the HROK Method</Button>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .case-cta { border-top: 1px solid var(--border); }
+  .case-cta__inner { text-align: center; }
+  .case-cta__title { font-size: var(--text-2xl); margin-bottom: var(--space-4); }
+  .case-cta__actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    margin-top: var(--space-6);
+  }
+</style>

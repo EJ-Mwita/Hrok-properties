@@ -1,0 +1,144 @@
+---
+/**
+ * Footer — institutional close: brand statement, sitemap columns,
+ * contact, ecosystem link, and legal line. Content is data-driven
+ * from site.ts so links stay consistent with the rest of the site.
+ */
+import Logo from '@components/Logo.astro';
+import { site, contact, social, footerNav, parentHoldings } from '@data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container footer__top">
+    <div class="footer__brand">
+      <Logo />
+      <p class="footer__statement">
+        Property Decision Intelligence &amp; Owner’s Advisory. We determine the
+        highest-value use of an asset — then finance, execute and manage it.
+      </p>
+      <div class="footer__social">
+        <a href={social.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href={social.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
+      </div>
+    </div>
+
+    <nav class="footer__nav" aria-label="Footer">
+      {footerNav.map((col) => (
+        <div class="footer__col">
+          <h3 class="footer__heading">{col.heading}</h3>
+          <ul>
+            {col.links.map((l) => (
+              <li><a href={l.href}>{l.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <div class="footer__col">
+        <h3 class="footer__heading">Contact</h3>
+        <ul>
+          <li><a href={`mailto:${contact.general}`}>{contact.general}</a></li>
+          <li><a href={contact.phoneHref}>{contact.phoneDisplay}</a></li>
+          <li class="footer__muted">{site.headquarters}</li>
+        </ul>
+      </div>
+    </nav>
+  </div>
+
+  <div class="container footer__bottom">
+    <div class="footer__legal-group">
+      <p class="footer__legal">© {year} {site.legalName}. All rights reserved.</p>
+      <nav class="footer__legal-links" aria-label="Legal">
+        <a href="/governance">Governance</a>
+        <a href="/legal/privacy-policy">Privacy Policy</a>
+        <a href="/legal/terms-of-use">Terms of Use</a>
+      </nav>
+    </div>
+    <a class="footer__ecosystem" href={parentHoldings.url} target="_blank" rel="noopener noreferrer">
+      An {parentHoldings.label} company <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--void);
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-9);
+  }
+  .footer__top {
+    display: grid;
+    grid-template-columns: 1.3fr 2fr;
+    gap: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+  .footer__statement {
+    margin-top: var(--space-5);
+    max-width: 34ch;
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-loose);
+  }
+  .footer__social {
+    display: flex;
+    gap: var(--space-5);
+    margin-top: var(--space-6);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+  }
+  .footer__social a { color: var(--text-faint); transition: color var(--duration-base); }
+  .footer__social a:hover { color: var(--gold); }
+
+  .footer__nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-6);
+  }
+  .footer__heading {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--space-5);
+  }
+  .footer__col li { margin-bottom: var(--space-3); }
+  .footer__col a {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    transition: color var(--duration-base);
+  }
+  .footer__col a:hover { color: var(--text-primary); }
+  .footer__muted { font-size: var(--text-sm); color: var(--text-faint); }
+
+  .footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    padding-block: var(--space-6);
+    margin-top: var(--space-6);
+    border-top: 1px solid var(--hairline);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .footer__legal-group { display: flex; align-items: center; gap: var(--space-5); flex-wrap: wrap; }
+  .footer__legal-links { display: flex; gap: var(--space-5); }
+  .footer__legal-links a { transition: color var(--duration-base); }
+  .footer__legal-links a:hover { color: var(--gold); }
+  .footer__ecosystem { transition: color var(--duration-base); }
+  .footer__ecosystem:hover { color: var(--gold); }
+
+  @media (max-width: 860px) {
+    .footer__top { grid-template-columns: 1fr; gap: var(--space-7); }
+    .footer__nav { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 620px) {
+    .footer__bottom { flex-direction: column; align-items: flex-start; }
+  }
+</style>

@@ -1,0 +1,99 @@
+---
+/**
+ * BaseLayout.astro — the HTML shell for every page.
+ * Owns <head> (SEO, Open Graph, fonts, JSON-LD), the skip link,
+ * navigation, main slot, and footer. Pages pass only their own
+ * SEO data; everything else is consistent by construction.
+ */
+import '@styles/global.css';
+import Navigation from '@components/Navigation.astro';
+import Footer from '@components/Footer.astro';
+import Analytics from '@components/Analytics.astro';
+import { site } from '@data/site';
+import { pageTitle, canonical, absoluteUrl, organizationSchema, webPageSchema, type PageSeo } from '@lib/seo';
+
+interface Props extends PageSeo {
+  isHome?: boolean;
+  /** Additional JSON-LD graphs to emit for this page. */
+  schemas?: Record<string, unknown>[];
+}
+
+const {
+  title,
+  description = site.description,
+  path = '/',
+  ogImage = '/images/og/hrok-properties-og.png',
+  noindex = false,
+  isHome = false,
+  schemas = [],
+} = Astro.props;
+
+const fullTitle = pageTitle(title, isHome);
+const canonicalUrl = canonical(path);
+const ogImageUrl = absoluteUrl(ogImage);
+const graphs = [organizationSchema(), webPageSchema({ title, description, path }), ...schemas];
+---
+
+<!doctype html>
+<html lang={site.locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta name="theme-color" content="#060c14" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Fonts: preconnect + display=swap for fast, non-blocking text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Space+Mono:wght@400;700&display=swap"
+    />
+
+    {graphs.map((graph) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(graph)} />
+    ))}
+
+    <!-- No-JS resilience: scroll-reveal is a progressive enhancement.
+         Without JS, reveal elements must be fully visible, not hidden. -->
+    <noscript>
+      <style>
+        .reveal { opacity: 1 !important; transform: none !important; }
+      </style>
+    </noscript>
+
+    <Analytics />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Navigation />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import '@utils/reveal.ts';
+    </script>
+  </body>
+</html>

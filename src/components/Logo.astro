@@ -1,0 +1,52 @@
+---
+/**
+ * Logo — the HROK Properties wordmark. Inline SVG monogram + text so
+ * it is crisp at any size, themable via currentColor, and free of a
+ * network request. A standalone logo file also lives at
+ * /public/logos/ for use in email, PDFs and social.
+ */
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<span class="logo">
+  <svg class="logo__mark" viewBox="0 0 40 40" role="img" aria-label="HROK Properties" width="34" height="34">
+    <rect x="0.5" y="0.5" width="39" height="39" rx="7" fill="none" stroke="var(--gold-line)" />
+    <text x="20" y="27" text-anchor="middle" font-family="var(--font-serif)" font-size="20" font-weight="600" fill="var(--gold)">H</text>
+  </svg>
+  {!compact && (
+    <span class="logo__text">
+      <span class="logo__name">HROK <em>Properties</em></span>
+      <span class="logo__sub">Property Decision Intelligence &amp; Owner’s Advisory</span>
+    </span>
+  )}
+</span>
+
+<style>
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .logo__mark { flex-shrink: 0; }
+  .logo__text { display: flex; flex-direction: column; line-height: 1.15; }
+  .logo__name {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+    color: var(--text-primary);
+  }
+  .logo__name em { font-style: italic; color: var(--gold); }
+  .logo__sub {
+    font-family: var(--font-mono);
+    font-size: 0.5rem;
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  @media (max-width: 480px) {
+    .logo__sub { display: none; }
+  }
+</style>

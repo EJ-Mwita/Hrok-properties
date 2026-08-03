@@ -1,0 +1,55 @@
+---
+/**
+ * Homepage — composed entirely of independent section components.
+ * To reorder, add or remove a section, edit only this list; each
+ * component owns its own content, styling and behaviour.
+ *
+ * NOTE: the previous "Before & After renovation gallery" is
+ * intentionally NOT here — transformation projects now live on the
+ * dedicated /case-studies page.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Hero from '@components/Hero.astro';
+import HiddenValueProblem from '@components/HiddenValueProblem.astro';
+import About from '@components/About.astro';
+import Proof from '@components/Proof.astro';
+import TheMethod from '@components/TheMethod.astro';
+import Axvori from '@components/Axvori.astro';
+import Mshee from '@components/Mshee.astro';
+import DecisionFramework from '@components/DecisionFramework.astro';
+import InvestorJourney from '@components/InvestorJourney.astro';
+import WhyHrok from '@components/WhyHrok.astro';
+import FeaturedOpportunities from '@components/FeaturedOpportunities.astro';
+import Syndication from '@components/Syndication.astro';
+import InvestorRelations from '@components/InvestorRelations.astro';
+import Contact from '@components/Contact.astro';
+import { site } from '@data/site';
+---
+
+<BaseLayout
+  title={`${site.name} · ${site.tagline}`}
+  description={site.description}
+  path="/"
+  isHome
+>
+  {/*
+    Narrative hierarchy (v2.1 exec refinement):
+    trust → problem → who we are → PROOF → how (method) → engines →
+    lifecycle → why us → mandates → co-invest → investors → contact.
+    Evidence is shown BEFORE methodology so the method arrives credible.
+  */}
+  <Hero />
+  <HiddenValueProblem />
+  <About />
+  <Proof />
+  <TheMethod />
+  <Axvori />
+  <Mshee />
+  <DecisionFramework />
+  <InvestorJourney />
+  <WhyHrok />
+  <FeaturedOpportunities />
+  <Syndication />
+  <InvestorRelations />
+  <Contact />
+</BaseLayout>

@@ -1,0 +1,75 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SectionHeader from '@components/SectionHeader.astro';
+import { site, contact } from '@data/site';
+
+const updated = 'July 2026';
+---
+
+<BaseLayout
+  title="Terms of Use"
+  description={`The terms governing use of the ${site.name} website.`}
+  path="/legal/terms-of-use"
+>
+  <section class="section">
+    <div class="container container--narrow legal">
+      <SectionHeader as="h1" eyebrow="Legal" heading="Terms of <em>Use</em>" />
+      <p class="legal__meta data">Last updated: {updated}</p>
+
+      <p>
+        These terms govern your use of the {site.name} website. By accessing or
+        using the site, you agree to them.
+      </p>
+
+      <h2>No investment advice</h2>
+      <p>
+        The content on this website is provided for general information only and
+        does not constitute investment, financial, legal or tax advice, nor an
+        offer or solicitation to buy or sell any security or investment. Any
+        figures, projections or case-study outcomes describe past or illustrative
+        engagements and are not a guarantee of future performance. You should seek
+        independent professional advice before making any decision.
+      </p>
+
+      <h2>Intellectual property</h2>
+      <p>
+        All content, branding, the HROK Method™ and the HROK Decision Framework™,
+        and all text, imagery and video on this site are the property of
+        {site.legalName} or its licensors and may not be reproduced without
+        written permission.
+      </p>
+
+      <h2>Acceptable use</h2>
+      <p>
+        You agree not to misuse the site, attempt to gain unauthorised access, or
+        use it in any way that is unlawful or could damage its availability.
+      </p>
+
+      <h2>Limitation of liability</h2>
+      <p>
+        The site is provided “as is”. To the fullest extent permitted by law,
+        {site.legalName} accepts no liability for any loss arising from reliance
+        on its content.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Questions about these terms may be directed to
+        <a href={`mailto:${contact.general}`}>{contact.general}</a>.
+      </p>
+
+      <p class="legal__note">
+        These terms are a template pending review by the company’s legal counsel
+        before public launch.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .legal :global(h2) { font-size: var(--text-lg); margin-top: var(--space-7); margin-bottom: var(--space-3); }
+  .legal p { color: var(--text-secondary); line-height: var(--leading-loose); margin-top: var(--space-4); }
+  .legal a { color: var(--gold); }
+  .legal__meta { margin-top: var(--space-4); font-size: var(--text-xs); color: var(--text-faint); text-transform: uppercase; letter-spacing: var(--tracking-wide); }
+  .legal__note { margin-top: var(--space-8); padding-top: var(--space-5); border-top: 1px solid var(--hairline); font-size: var(--text-sm); color: var(--text-muted); font-style: italic; }
+</style>

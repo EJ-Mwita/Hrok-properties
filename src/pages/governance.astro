@@ -1,0 +1,78 @@
+---
+/**
+ * Governance — a lightweight governance statement for institutional
+ * clients (Executive Decision 003). Deliberately not marketing copy:
+ * it sets out how the HROK group governs its decisions, conduct, data
+ * and reporting.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+import SectionHeader from '@components/SectionHeader.astro';
+import { site, parentHoldings } from '@data/site';
+
+const sections = [
+  {
+    heading: 'Governance philosophy',
+    body: 'HROK operates within the governance framework of ' + parentHoldings.label + '. Authority, accountability and decision rights are clearly defined: recommendations are made on evidence, reviewed independently of any delivery interest, and owned by the firm that makes them. No mandate proceeds on preference or on the prospect of construction revenue.',
+  },
+  {
+    heading: 'Ethics & conduct',
+    body: 'We act with integrity and in the client’s interest. We do not overstate capability, exaggerate outcomes, or present illustrative material as verified. Where our analysis does not support action — including where the correct decision is to change nothing — we say so plainly.',
+  },
+  {
+    heading: 'Evidence-first decision making',
+    body: 'Every recommendation is grounded in evidence: official reference data, documented analysis, and the four-part Highest & Best Use test of the HROK Decision Framework™. Delivery is downstream of, and independent from, the decision — so the works are scoped to the return, never the reverse.',
+  },
+  {
+    heading: 'Client confidentiality',
+    body: 'Client information, holdings and transactions are treated as confidential. Details of an engagement — including a client’s identity, figures and media — are published only with that client’s explicit consent, and are otherwise held in confidence.',
+  },
+  {
+    heading: 'Data integrity',
+    body: 'Our analysis is only as good as the data behind it. We use verifiable sources, distinguish current capability from roadmap, separate indicative figures from realised outcomes, and label each accordingly. Analytics on this website are privacy-first and cookieless.',
+  },
+  {
+    heading: 'Institutional reporting standards',
+    body: 'Completed projects are reported to a fixed institutional standard: a defined report structure, verified commercial figures, and evidence that is genuine and correctly labelled. Only completed, verified projects display realised financial outcomes.',
+  },
+];
+---
+
+<BaseLayout
+  title="Governance"
+  description={`The governance philosophy, ethics, data integrity and reporting standards of the ${parentHoldings.label} group.`}
+  path="/governance"
+>
+  <section class="section">
+    <div class="container container--narrow gov">
+      <SectionHeader
+        as="h1"
+        eyebrow="Corporate Governance"
+        heading="How we <em>govern</em> our decisions"
+        intro="A statement of the governance principles under which HROK conducts its work — for the institutional clients and partners who require them."
+      />
+      {sections.map((s) => (
+        <section class="gov__section">
+          <h2>{s.heading}</h2>
+          <p>{s.body}</p>
+        </section>
+      ))}
+      <p class="gov__meta">Part of the {parentHoldings.label} group · {site.headquarters}</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .gov__section { margin-top: var(--space-8); }
+  .gov__section h2 { font-size: var(--text-lg); margin-bottom: var(--space-3); }
+  .gov__section p { color: var(--text-secondary); line-height: var(--leading-loose); }
+  .gov__meta {
+    margin-top: var(--space-9);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--hairline);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+</style>

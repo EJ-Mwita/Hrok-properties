@@ -1,0 +1,133 @@
+---
+/**
+ * The HROK Method™ — the spine of the proposition. Five integrated
+ * stages that turn a property into its highest-value decision.
+ * Replaces the former "seven services" grid. Content is driven
+ * entirely by @data/method.
+ */
+import SectionHeader from '@components/SectionHeader.astro';
+import { method } from '@data/method';
+---
+
+<section class="section" id="method" aria-labelledby="method-title">
+  <div class="container">
+    <SectionHeader
+      id="method-title"
+      eyebrow="The HROK Method™"
+      heading="One methodology, from <em>opportunity</em> to <em>outcome</em>"
+      intro="HROK is not a collection of property services. It is a single, integrated method for determining and realising the highest-value decision for an asset."
+    />
+
+    <ol class="method">
+      {method.map((stage, i) => (
+        <li class:list={['stage', 'reveal', `reveal-delay-${Math.min(i % 3, 3)}`]}>
+          <div class="stage__head">
+            <span class="stage__index data">{stage.index}</span>
+            <div>
+              <h3 class="stage__name">{stage.name}</h3>
+              <span class="stage__tagline">{stage.tagline}</span>
+            </div>
+            {stage.poweredBy && (
+              <span class:list={['stage__engine', stage.poweredBy === 'AXVORI' && 'is-intel']}>
+                Powered by {stage.poweredBy}
+              </span>
+            )}
+          </div>
+          <div class="stage__body">
+            <p class="stage__summary">{stage.summary}</p>
+            {stage.items && (
+              <div class="stage__items">
+                {stage.itemsLabel && <span class="stage__items-label">{stage.itemsLabel}</span>}
+                <ul>
+                  {stage.items.map((item) => <li>{item}</li>)}
+                </ul>
+              </div>
+            )}
+            {stage.note && <p class="stage__note">{stage.note}</p>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .method {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--border);
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: var(--space-7);
+    padding-block: var(--space-7);
+    border-bottom: 1px solid var(--border);
+  }
+  .stage__head { display: flex; align-items: flex-start; gap: var(--space-5); flex-wrap: wrap; }
+  .stage__index {
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stage__name { font-size: var(--text-xl); color: var(--text-primary); }
+  .stage__tagline {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .stage__engine {
+    align-self: flex-start;
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--gold);
+    border: 1px solid var(--gold-line);
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-pill);
+  }
+  .stage__engine.is-intel { color: var(--intel); border-color: color-mix(in srgb, var(--intel) 40%, transparent); }
+
+  .stage__summary { font-size: var(--text-md); color: var(--text-secondary); line-height: var(--leading-loose); }
+  .stage__items { margin-top: var(--space-5); }
+  .stage__items-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: var(--space-4);
+  }
+  .stage__items ul { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .stage__items li {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-pill);
+    transition: border-color var(--duration-base), color var(--duration-base);
+  }
+  .stage__items li:hover { border-color: var(--gold-line); color: var(--gold); }
+  .stage__note {
+    margin-top: var(--space-5);
+    padding-left: var(--space-5);
+    border-left: 2px solid var(--gold);
+    font-style: italic;
+    font-family: var(--font-serif);
+    font-size: var(--text-md);
+    color: var(--text-secondary);
+    max-width: 60ch;
+  }
+
+  @media (max-width: 820px) {
+    .stage { grid-template-columns: 1fr; gap: var(--space-5); }
+  }
+</style>

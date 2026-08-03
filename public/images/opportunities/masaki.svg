@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Masaki waterfront mixed-use">
+  <defs><linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2436"/><stop offset="1" stop-color="#060c14"/></linearGradient></defs>
+  <rect width="640" height="420" fill="url(#m1)"/>
+  <rect y="300" width="640" height="120" fill="#0a2030"/>
+  <g fill="#122b40"><rect x="60" y="120" width="80" height="200"/><rect x="160" y="80" width="70" height="240"/><rect x="250" y="150" width="90" height="170"/><rect x="360" y="100" width="70" height="220"/><rect x="450" y="160" width="110" height="160"/></g>
+  <g fill="#17b9a3" opacity="0.5"><rect x="0" y="360" width="640" height="60"/></g>
+  <g fill="#c9a84c" opacity="0.85"><rect x="176" y="96" width="6" height="6"/><rect x="196" y="120" width="6" height="6"/><rect x="376" y="130" width="6" height="6"/><rect x="470" y="185" width="6" height="6"/></g>
+  <line x1="0" y1="360" x2="640" y2="360" stroke="#22e0c6" stroke-opacity="0.4"/>
+</svg>

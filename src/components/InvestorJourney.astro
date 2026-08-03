@@ -1,0 +1,87 @@
+---
+/**
+ * Investor Journey — the complete lifecycle HROK runs on an investor's
+ * behalf, from sourcing to sustained performance. A slim, sequential
+ * ribbon (deliberately distinct from The HROK Method's stage cards)
+ * so the page never reads as three repeated "process" sections.
+ *
+ * Uses existing tokens only. No new visual identity.
+ */
+import SectionHeader from '@components/SectionHeader.astro';
+
+const steps = [
+  { n: '01', label: 'Source', note: 'Origination' },
+  { n: '02', label: 'Due Diligence', note: 'Verification' },
+  { n: '03', label: 'Acquisition', note: 'Deal execution' },
+  { n: '04', label: 'Lender Matching', note: 'MSHEE' },
+  { n: '05', label: 'Highest & Best Use', note: 'AXVORI' },
+  { n: '06', label: 'Implementation', note: 'Delivery' },
+  { n: '07', label: 'Performance Monitoring', note: 'MSHEE' },
+];
+---
+
+<section class="section" id="journey" aria-labelledby="journey-title">
+  <div class="container">
+    <SectionHeader
+      id="journey-title"
+      eyebrow="Investor Journey"
+      heading="From sourcing to sustained <em>performance</em>"
+      intro="A single, accountable lifecycle — HROK stays with the asset from the first opportunity to long-term performance, so nothing falls between advisers."
+    />
+
+    <ol class="journey reveal">
+      {steps.map((s, i) => (
+        <li class="journey__step">
+          <span class="journey__n data">{s.n}</span>
+          <span class="journey__label">{s.label}</span>
+          <span class="journey__note">{s.note}</span>
+          {i < steps.length - 1 && <span class="journey__arrow" aria-hidden="true">→</span>}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .journey {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) 0;
+    margin-top: var(--space-4);
+    border-top: 1px solid var(--border);
+    padding-top: var(--space-7);
+  }
+  .journey__step {
+    position: relative;
+    flex: 1 1 auto;
+    min-width: 150px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding-right: var(--space-6);
+  }
+  .journey__n { font-size: var(--text-sm); color: var(--gold); letter-spacing: 0.1em; }
+  .journey__label {
+    font-family: var(--font-serif);
+    font-size: var(--text-md);
+    color: var(--text-primary);
+    line-height: var(--leading-snug);
+  }
+  .journey__note {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .journey__arrow {
+    position: absolute;
+    right: var(--space-2);
+    top: 0;
+    color: var(--gold-dim);
+  }
+  @media (max-width: 760px) {
+    .journey__step { flex-basis: 100%; padding-right: 0; border-left: 2px solid var(--gold-line); padding-left: var(--space-5); }
+    .journey__arrow { display: none; }
+  }
+</style>

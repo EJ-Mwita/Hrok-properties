@@ -1,0 +1,72 @@
+---
+/**
+ * Why HROK — institutional differentiators plus the headline metric
+ * band. Communicates credibility and data-driven rigour.
+ */
+import SectionHeader from '@components/SectionHeader.astro';
+import StatBlock from '@components/StatBlock.astro';
+import { differentiators, metrics } from '@data/whyHrok';
+---
+
+<section class="section" id="why" aria-labelledby="why-title">
+  <div class="container">
+    <SectionHeader
+      id="why-title"
+      eyebrow="Why HROK"
+      heading="The difference is <em>discipline</em>"
+    />
+    <div class="why">
+      <ul class="why__list">
+        {differentiators.map((d, i) => (
+          <li class:list={['why__item', 'reveal', `reveal-delay-${Math.min(i, 3)}`]}>
+            <h3 class="why__item-title">{d.title}</h3>
+            <p class="why__item-desc">{d.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="why__metrics reveal">
+      <StatBlock metrics={metrics} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .why__list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-6);
+  }
+  .why__item {
+    padding: var(--space-6);
+    border: 1px solid var(--border);
+    background: var(--deep);
+  }
+  .why__item-title {
+    font-size: var(--text-lg);
+    color: var(--text-primary);
+    position: relative;
+    padding-left: var(--space-5);
+  }
+  .why__item-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.35em;
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    transform: rotate(45deg);
+  }
+  .why__item-desc {
+    margin-top: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    line-height: var(--leading-loose);
+  }
+  .why__metrics { margin-top: var(--space-7); }
+  @media (max-width: 700px) {
+    .why__list { grid-template-columns: 1fr; }
+  }
+</style>

@@ -1,21 +1,17 @@
 import { defineConfig } from 'astro/config';
+import { fileURLToPath } from 'node:url';
 
 /**
- * Astro config for HROK Properties (standalone).
+ * HROK Properties v2 — Astro configuration.
  *
- * output: 'static' — the site is a single self-contained document
- * served verbatim from public/index.html. Astro copies public/ into
- * dist/ byte-for-byte with zero processing, which is exactly what
- * this "static passthrough" extraction needs: the entire HROK
- * Properties experience (design, animations, inline CSS/JS, data-URI
- * imagery, AXVORI + MSHEE tools) is preserved with 100% fidelity.
+ * output: 'static' — the marketing platform is pre-rendered to static
+ * HTML for maximum performance and SEO. Future authenticated modules
+ * (Investor Dashboard, CRM, Syndication Portal) attach as scoped
+ * 'server' islands via an adapter without changing how the marketing
+ * site renders.
  *
- * There is deliberately NO src/pages/ — public/index.html owns the
- * root route "/". Adding a page route would collide with it.
- *
- * `site` is the canonical production domain (used for any future
- * sitemap/SEO tooling). The .co.tz domain redirects here at the
- * platform level (see vercel.json / domain configuration).
+ * Path aliases keep imports clean and refactor-safe as the codebase
+ * grows toward an enterprise platform.
  */
 export default defineConfig({
   site: 'https://hrokproperties.com',
@@ -23,9 +19,24 @@ export default defineConfig({
   trailingSlash: 'never',
   build: {
     format: 'directory',
+    inlineStylesheets: 'auto',
   },
-  // The passthrough document is already hand-optimised; never let the
-  // build touch it. (public/ files are not compressed by Astro anyway;
-  // this documents the intent explicitly.)
-  compressHTML: false,
+  compressHTML: true,
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'viewport',
+  },
+  vite: {
+    resolve: {
+      alias: {
+        '@': fileURLToPath(new URL('./src', import.meta.url)),
+        '@components': fileURLToPath(new URL('./src/components', import.meta.url)),
+        '@layouts': fileURLToPath(new URL('./src/layouts', import.meta.url)),
+        '@styles': fileURLToPath(new URL('./src/styles', import.meta.url)),
+        '@data': fileURLToPath(new URL('./src/data', import.meta.url)),
+        '@lib': fileURLToPath(new URL('./src/lib', import.meta.url)),
+        '@utils': fileURLToPath(new URL('./src/utils', import.meta.url)),
+      },
+    },
+  },
 });

@@ -1,0 +1,1310 @@
+---
+/**
+ * Angela Property — Decision Intelligence Report (Report #001).
+ *
+ * The institutional reference for HROK's Experience Repositioning
+ * methodology — one methodology inside Property Decision Intelligence.
+ * It inherits the exact institutional design language established by the
+ * Mary Rhobi Residence Optimisation Project (tokens, typography, spacing,
+ * the philosophy pull-quote, the commercial dashboard treatment, section
+ * headings with the gold underline, and the highlighted Executive
+ * Recommendation panel). See docs/REPORTING_STANDARD_EXPERIENCE_REPOSITIONING.md.
+ *
+ * It is a Property Decision Intelligence report — not a completed,
+ * verified case study. It therefore lives outside the frozen
+ * /case-studies pipeline (which publishes only completed, verified
+ * projects) and is `noindex` until HROK elects to publish it. Financial
+ * projections are deliberately left pending — figures are marked
+ * "To be completed following market modelling" and nothing is fabricated.
+ */
+import BaseLayout from '@layouts/BaseLayout.astro';
+
+// --- Meta header --------------------------------------------------------
+const meta = [
+  { key: 'Client', value: 'Angela · Private Property Owner' },
+  { key: 'Location', value: 'Goba, Dar es Salaam' },
+  { key: 'Asset', value: 'Standalone residence on private plot' },
+  { key: 'Land Size', value: '700 sqm' },
+  { key: 'Status', value: 'Decision Intelligence — Pre-Modelling' },
+  { key: 'Advisor', value: 'HROK Properties' },
+];
+
+// --- Commercial dashboard (figures pending market modelling) -------------
+// Only known, verifiable facts and qualitative assessments carry a value.
+// Every projection is held at PENDING until HROK completes market
+// modelling — nothing is fabricated.
+const PENDING = 'To be completed following market modelling';
+type Fig = { label: string; value: string; note?: string; emphasis?: boolean; pending?: boolean };
+const dashboard: { heading: string; figures: Fig[] }[] = [
+  {
+    heading: 'Current Position',
+    figures: [
+      { label: 'Land Size', value: '700 sqm' },
+      { label: 'Structural Framework', value: 'Strong', emphasis: true, note: 'sound & recoverable' },
+      { label: 'Finishing Quality', value: 'Below standard', note: 'recoverable defects' },
+    ],
+  },
+  {
+    heading: 'Investment Required',
+    figures: [
+      { label: 'Construction Rectification', value: PENDING, pending: true },
+      { label: 'Experience Repositioning', value: PENDING, pending: true },
+      { label: 'Total Capital', value: PENDING, pending: true, emphasis: true },
+    ],
+  },
+  {
+    heading: 'Revenue Potential',
+    figures: [
+      { label: 'Projected ADR', value: PENDING, pending: true },
+      { label: 'Target Occupancy', value: PENDING, pending: true },
+      { label: 'Revenue Potential', value: PENDING, pending: true, emphasis: true },
+    ],
+  },
+  {
+    heading: 'Delivery & Decision',
+    figures: [
+      { label: 'Implementation Timeline', value: PENDING, pending: true },
+      { label: 'Risk Rating', value: PENDING, pending: true },
+      {
+        label: 'Commercial Recommendation',
+        value: 'Derived at HPOS · Decide',
+        pending: true,
+        emphasis: true,
+        note: 'not asserted in advance of the analysis below',
+      },
+    ],
+  },
+];
+
+// --- Construction Quality Assessment — defect schedule -------------------
+const defects: { item: string; finding: string }[] = [
+  { item: 'Workmanship', finding: 'Inconsistent execution across finishes, below the standard of the structural shell.' },
+  { item: 'Tiling', finding: 'Incorrect tile installation requiring rectification to a premium standard.' },
+  { item: 'Kitchen', finding: 'Deterioration driven by unsuitable, water-sensitive materials.' },
+  { item: 'Ceilings', finding: 'Execution failure — detailing not delivered to the intended specification.' },
+  { item: 'Lighting design', finding: 'Designed lighting scheme unrealised; ambience potential not captured.' },
+  { item: 'Hidden curtain concept', finding: 'Intended concealed-curtain detail left unrealised.' },
+  { item: 'Cabinetry', finding: 'Water-sensitive cabinetry unsuited to its environment.' },
+  { item: 'Overall finish', finding: 'Finish quality inconsistent with the property’s underlying structural quality.' },
+];
+
+// --- HROK Property Assessment — strengths with commercial rationale ------
+const strengths: { feature: string; why: string }[] = [
+  { feature: '700 sqm plot', why: 'Rare space to develop a genuine experience — gardens, dining, outdoor living — not just a building.' },
+  { feature: 'Privacy', why: 'The core commodity of premium hospitality; enables an exclusive, destination-grade guest experience.' },
+  { feature: 'Large parking', why: 'Removes friction for self-drive and family guests; supports higher-value stays and events.' },
+  { feature: 'Garden', why: 'A ready canvas for landscaped, experiential outdoor space that commands rate premium.' },
+  { feature: 'Chicken enclosure', why: 'A farm-to-table and interactive asset — differentiation few competitors can replicate.' },
+  { feature: 'High ceilings', why: 'Volume reads as luxury; elevates perceived quality and photographs exceptionally.' },
+  { feature: 'Large windows', why: 'Light and outlook — the sensory qualities guests pay a premium to wake up to.' },
+  { feature: 'Bedroom layout', why: 'A configuration that supports curated suite experiences rather than commodity rooms.' },
+  { feature: 'Large ensuite bathrooms', why: 'Enables spa-grade, private bathing experiences central to the retreat proposition.' },
+  { feature: 'Kitchen alignment', why: 'Positioned to support hosted, cook-together and farm-to-table experiences.' },
+  { feature: 'Future outdoor potential', why: 'Headroom for fire pit, outdoor bath, BBQ and dining — additive revenue and stay length.' },
+  { feature: 'Existing landscaping opportunity', why: 'A head start on the mature, planted setting that defines a destination retreat.' },
+];
+
+// --- Highest & Best Use — two strategic operating models ----------------
+const models = [
+  {
+    tag: 'Strategic Operating Model A',
+    name: 'Private Couples Experience Retreat',
+    lead: 'A secluded, adults-focused destination built around privacy, indulgence and curated escape.',
+    rows: [
+      { k: 'Experience components', v: 'Luxury suite · private experience room · games / experience room · garden dining · farm-to-table experiences · outdoor living.' },
+      { k: 'Target market', v: 'Couples and adults travelling for a destination escape; privacy-seeking guests within reach of the city.' },
+      { k: 'Advantages', v: 'Higher achievable rate, lower servicing intensity per guest, strong differentiation, high emotional recall and repeat intent.' },
+      { k: 'Commercial considerations', v: 'Premium ADR against a smaller addressable base; revenue concentrated in fewer, higher-value stays.' },
+      { k: 'Operational considerations', v: 'Emphasis on discretion, curation and finish quality; lighter throughput, higher standard of service.' },
+    ],
+  },
+  {
+    tag: 'Strategic Operating Model B',
+    name: 'Family Experiential Retreat',
+    lead: 'An interactive, multi-generational destination built around discovery, nature and shared time.',
+    rows: [
+      { k: 'Experience components', v: 'Interactive gardens · bird experiences · children collecting eggs · kitchen garden · outdoor learning · family dining · weekend experiences.' },
+      { k: 'Target market', v: 'Families travelling for curated, memory-making experiences; weekend and holiday demand from the city.' },
+      { k: 'Advantages', v: 'Larger addressable market, strong weekend and seasonal demand, high shareability, natural word-of-mouth.' },
+      { k: 'Commercial considerations', v: 'Volume-led revenue across more frequent stays; add-on experiences lift average spend.' },
+      { k: 'Operational considerations', v: 'Higher activity programming and turnover; requires safe, well-run interactive experiences.' },
+    ],
+  },
+];
+
+// Neutral — final model selection depends on:
+const selectionFactors = [
+  'Owner objectives',
+  'Desired guest profile',
+  'Personal values',
+  'Operational appetite',
+  'Investment strategy',
+];
+
+// --- Experience Strategy — the value-creation matrix --------------------
+// Each intervention is mapped to the memory it creates — the thing a guest
+// actively wishes to recreate and share. Memories in quotation marks are
+// written as a guest would recount them.
+const experience: { feature: string; purpose: string; emotion: string; memory: string; commercial: string }[] = [
+  { feature: 'Kitchen garden', purpose: 'Harvest ingredients guests pick themselves', emotion: 'Connection · authenticity', memory: '“We cooked using vegetables we picked ourselves.”', commercial: 'Longer engagement; higher perceived value' },
+  { feature: 'Fresh eggs', purpose: 'Guests collect eggs for their own breakfast', emotion: 'Delight · novelty', memory: '“We collected breakfast together.”', commercial: 'Signature, shareable moment that drives bookings' },
+  { feature: 'Bird interaction', purpose: 'Curated, safe interaction with the birds', emotion: 'Wonder · engagement', memory: '“The children fed the birds every morning.”', commercial: 'Rare differentiator; strong family appeal' },
+  { feature: 'Outdoor dining', purpose: 'Meals in the garden setting', emotion: 'Intimacy · occasion', memory: '“We had dinner under the stars.”', commercial: 'Longer stays; premium dining revenue' },
+  { feature: 'Landscape lighting', purpose: 'Transform the grounds after dark', emotion: 'Romance · calm', memory: '“The whole garden glowed after dark.”', commercial: 'Elevated night ambience; higher ADR' },
+  { feature: 'Private garden', purpose: 'Exclusive, screened outdoor space', emotion: 'Seclusion · ease', memory: '“We had the entire place to ourselves.”', commercial: 'Privacy premium central to the retreat rate' },
+  { feature: 'Luxury bathroom', purpose: 'Spa-grade private bathing', emotion: 'Indulgence · restoration', memory: '“The bathroom felt like a private spa.”', commercial: 'Signature suite feature justifying premium' },
+  { feature: 'Outdoor bath', purpose: 'Bathing under open sky', emotion: 'Escape · sensory memory', memory: '“We experienced a private outdoor spa.”', commercial: 'Hero image; direct booking driver' },
+  { feature: 'Stargazing', purpose: 'Designed dark-sky moment', emotion: 'Awe · presence', memory: '“We lay back and watched the sky.”', commercial: 'Destination reason-to-visit at low cost' },
+  { feature: 'Fire pit', purpose: 'Evening gathering point', emotion: 'Warmth · togetherness', memory: '“We spent hours talking around the fire.”', commercial: 'Extends the evening; lifts stay satisfaction' },
+  { feature: 'BBQ', purpose: 'Hosted, hands-on outdoor cooking', emotion: 'Fun · participation', memory: '“We grilled dinner together outside.”', commercial: 'Add-on experience revenue' },
+  { feature: 'Cooking together', purpose: 'Guests cook with garden produce', emotion: 'Belonging · pride', memory: '“We made the whole meal as a family.”', commercial: 'Premium hosted experience; strong recall' },
+];
+
+// --- Executive Recommendation — the decision process --------------------
+const roadmap = [
+  { step: 'Asset Recovery', note: 'Stabilise and protect the underlying value already present in the structure.' },
+  { step: 'Construction Rectification', note: 'Correct the recoverable finishing defects to a premium, hospitality-grade standard.' },
+  { step: 'Highest & Best Use Validation', note: 'Confirm the highest-value use on evidence before committing to a direction.' },
+  { step: 'Operating Model Selection', note: 'Select Model A or Model B against owner objectives and investment strategy.' },
+  { step: 'Experience Design', note: 'Design the curated interventions that create the memories guests return for.' },
+  { step: 'Commercial Feasibility', note: 'Complete market and financial modelling to size ADR, occupancy and return.' },
+  { step: 'Implementation', note: 'Deliver end-to-end to an institutional standard, scoped strictly to the return.' },
+  { step: 'Performance Monitoring', note: 'Manage and measure the asset against the commercial plan on an ongoing basis.' },
+];
+
+// --- HPOS methodology map -----------------------------------------------
+// HPOS — the HROK Method™ — is HROK's core methodology and the spine of this
+// report. Every chapter executes a defined HPOS stage, in sequence, so that
+// no recommendation precedes the analysis that produces it. This map makes
+// the derivation explicit: each conclusion is an output of HPOS, not opinion.
+const hposMap: { stage: string; purpose: string; chapters: string }[] = [
+  {
+    stage: '01 · Discover',
+    purpose: 'Frame the engagement and the opportunity.',
+    chapters: 'Executive Summary',
+  },
+  {
+    stage: '02 · Diagnose',
+    purpose: 'Understand the asset — condition, strengths, market, and Highest & Best Use.',
+    chapters:
+      'Executive Observation · Construction Quality Assessment · HROK Property Assessment · Market Validation · Highest & Best Use Analysis',
+  },
+  {
+    stage: '03 · Decide',
+    purpose: 'Recommend the highest-value strategy the evidence supports — and no more.',
+    chapters:
+      'Experience Strategy · Competitive Advantage · The HROK Investment Thesis · HROK Executive Recommendation',
+  },
+  {
+    stage: '04 · Deliver',
+    purpose: 'Execute the agreed strategy end-to-end, accountable to the return.',
+    chapters: 'HROK Executive Recommendation (Asset Recovery → Implementation)',
+  },
+  {
+    stage: '05 · Drive Performance',
+    purpose: 'Manage and compound the value over the asset’s life.',
+    chapters: 'HROK Executive Recommendation (Performance Monitoring)',
+  },
+];
+
+const PHILOSOPHY =
+  'People do not remember accommodation. People remember experiences. The objective of this engagement is not to renovate a house, but to identify and unlock its Highest & Best Use — recovering the quality already built into the asset and repositioning it toward the future with the greatest long-term value.';
+
+const COMPETITIVE_ADVANTAGE =
+  'Angela’s competitive advantage does not arise from any single feature of the property. It emerges from the interaction between architecture, privacy, landscape, curated experiences and premium residential comfort. Together these elements create a destination that is significantly more difficult to replicate than any individual amenity.';
+---
+
+<BaseLayout
+  title="Angela Property — Decision Intelligence Report"
+  description="An HROK Properties Property Decision Intelligence report on the Angela Property, Goba — recovering construction quality and unlocking experiential value through Experience Repositioning."
+  path="/reports/angela"
+  noindex={true}
+>
+  <section class="section">
+    <div class="container">
+      <article class="report">
+        <!-- ============ META HEADER ============ -->
+        <header class="report__head">
+          <span class="eyebrow">Property Decision Intelligence · Report&nbsp;#001 — Experience Repositioning</span>
+          <h1 class="report__title reveal">Angela Property Decision Intelligence Report</h1>
+          <p class="report__subtitle reveal reveal-delay-1">
+            Recovering Construction Quality. Unlocking Experiential Value.
+          </p>
+          <dl class="report__meta reveal reveal-delay-1">
+            {meta.map((m) => (
+              <div class="report__meta-item">
+                <dt>{m.key}</dt>
+                <dd>{m.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </header>
+
+        <!-- ============ CLASSIFICATION ============ -->
+        <aside class="report__classification reveal" aria-label="Report classification">
+          <p class="report__classification-lead">
+            This is an institutional <strong>Property Decision Intelligence Report</strong> produced by
+            HROK&nbsp;Properties.
+          </p>
+          <ul class="report__classification-list">
+            <li>Not a renovation report</li>
+            <li>Not an architectural report</li>
+            <li>Not a valuation report</li>
+          </ul>
+          <p class="report__classification-note">
+            It documents a decision process — the highest-value future this property can achieve —
+            before any recommendation to build.
+          </p>
+        </aside>
+
+        <!-- ============ HROK PHILOSOPHY ============ -->
+        <section class="report__section reveal" aria-label="HROK philosophy">
+          <span class="report__kicker">The HROK Philosophy</span>
+          <p class="report__philosophy-lead">
+            Great property decisions are rarely about adding more buildings. They begin by understanding
+            how people experience space.
+          </p>
+          <p class="report__paragraph">
+            Before recommending redevelopment, HROK asks a different question:
+          </p>
+          <blockquote class="report__question">
+            “What is the highest-value future this property can achieve?”
+          </blockquote>
+          <p class="report__paragraph">This report documents that decision process.</p>
+        </section>
+
+        <!-- ============ EXECUTIVE SUMMARY ============ -->
+        <div class="report__sections report__sections--intro">
+          <section class="report__section reveal">
+            <span class="report__stage-tag">HPOS · 01 Discover</span>
+            <h2 class="report__section-heading">Executive Summary</h2>
+            <p class="report__paragraph">
+              HROK Properties was engaged by Angela, a private property owner, to determine the
+              highest-value future for a standalone residence on a 700&nbsp;sqm plot in Goba, Dar es
+              Salaam. Our starting point was not renovation. It was decision-making: establishing, on
+              evidence, what this asset should become before deciding what should be built.
+            </p>
+            <p class="report__paragraph">
+              The asset presents a clear and unusual profile. Its structural framework is strong and its
+              location, space and privacy are genuine commercial advantages. Its finishing quality,
+              however, was compromised by poor execution during construction. The purpose of this
+              engagement is to separate those two facts — to recover the quality already built into the
+              asset, and to reposition it toward its Highest &amp; Best Use.
+            </p>
+            <dl class="report__brief">
+              <div><dt>Client</dt><dd>Angela — private property owner</dd></div>
+              <div><dt>Location</dt><dd>Goba, Dar es Salaam</dd></div>
+              <div><dt>Asset</dt><dd>Standalone residence on a private plot</dd></div>
+              <div><dt>Land Size</dt><dd>700 sqm</dd></div>
+              <div><dt>Existing Configuration</dt><dd>Residential dwelling with garden, parking, chicken enclosure and outdoor grounds</dd></div>
+              <div><dt>Current Challenges</dt><dd>Recoverable finishing defects suppressing the commercial potential of a structurally sound asset</dd></div>
+              <div><dt>Purpose of Engagement</dt><dd>Determine the Highest &amp; Best Use and the highest-value repositioning strategy</dd></div>
+            </dl>
+          </section>
+        </div>
+
+        <!-- ============ HPOS METHODOLOGY MAP ============ -->
+        <div class="report__sections">
+          <section class="report__section reveal">
+            <span class="report__stage-tag">HROK Core Methodology</span>
+            <h2 class="report__section-heading">How this report is derived — HPOS</h2>
+            <p class="report__paragraph">
+              Every conclusion in this report is an output of <strong>HPOS — the HROK Method™</strong>,
+              HROK’s core methodology and intellectual property. HPOS advances through five sequential
+              stages. Each chapter executes a defined stage, in order, so that no recommendation appears
+              before the analysis that produces it. Conclusions are derived from HPOS — not from opinion.
+            </p>
+            <div class="matrix-scroll" role="region" aria-label="HPOS methodology map" tabindex="0">
+              <table class="matrix matrix--hpos">
+                <thead>
+                  <tr>
+                    <th scope="col">HPOS Stage</th>
+                    <th scope="col">What the stage does</th>
+                    <th scope="col">Where it is executed in this report</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {hposMap.map((row) => (
+                    <tr>
+                      <th scope="row">{row.stage}</th>
+                      <td>{row.purpose}</td>
+                      <td class="matrix__chapters">{row.chapters}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============ PHILOSOPHY PULL-QUOTE ============ -->
+        <blockquote class="report__philosophy reveal">{PHILOSOPHY}</blockquote>
+
+        <!-- ============ COMMERCIAL DASHBOARD ============ -->
+        <section class="report__dashboard" aria-label="Commercial dashboard">
+          <span class="report__stage-tag">HPOS · 02 Diagnose — position summary</span>
+          <h2 class="report__block-heading">Commercial Dashboard</h2>
+          <p class="report__block-note">
+            The dashboard summarises the current diagnosed position. Financial projections are held pending
+            completion of HROK market modelling, and every Decision and Delivery output is derived later,
+            at the relevant HPOS stage — not estimated or asserted in advance of that work.
+          </p>
+          <div class="dashboard" role="table" aria-label="Commercial dashboard">
+            {dashboard.map((group) => (
+              <section class="dashboard__group" role="rowgroup">
+                <h4 class="dashboard__group-heading">{group.heading}</h4>
+                <dl class="dashboard__figures">
+                  {group.figures.map((f) => (
+                    <div
+                      class:list={['dashboard__figure', f.emphasis && 'is-emphasis', f.pending && 'is-pending', 'reveal']}
+                      role="row"
+                    >
+                      <dt class="dashboard__label" role="rowheader">{f.label}</dt>
+                      <dd class="dashboard__value data" role="cell">
+                        {f.value}
+                        {f.note && <span class="dashboard__note">{f.note}</span>}
+                      </dd>
+                    </div>
+                  ))}
+                </dl>
+              </section>
+            ))}
+          </div>
+        </section>
+
+        <!-- ============ EXECUTIVE OBSERVATION ============ -->
+        <aside class="report__observation reveal" aria-label="Executive observation">
+          <span class="eyebrow">HPOS · Diagnose — Executive Observation</span>
+          <p class="report__observation-statement">
+            Angela does not own a poor property. Angela owns a valuable property whose commercial
+            potential is suppressed by poor execution during construction.
+          </p>
+          <p class="report__observation-note">
+            The structural framework is strong. The finishing quality is weak. This distinction is
+            fundamental — it is the difference between a property that must be replaced and one that can
+            be recovered.
+          </p>
+          <p class="report__observation-note report__observation-note--statement">
+            The principal issue affecting the asset is not architectural design, but execution quality
+            during construction. HROK therefore distinguishes between structural capability and
+            construction workmanship. While workmanship has materially reduced the property’s commercial
+            performance, the underlying asset remains highly capable of supporting alternative,
+            higher-value operating models following rectification.
+          </p>
+        </aside>
+
+        <!-- ============ CONSTRUCTION QUALITY ASSESSMENT ============ -->
+        <div class="report__sections">
+          <section class="report__section reveal">
+            <span class="report__stage-tag">HPOS · 02 Diagnose</span>
+            <h2 class="report__section-heading">Construction Quality Assessment</h2>
+            <p class="report__paragraph">
+              The following defects were identified in the finishing and execution of the property. Each
+              is a consequence of workmanship and material selection during construction — not of the
+              underlying structure. Assessed together, they are <strong>recoverable defects</strong>: the
+              asset does not require replacement, it requires rectification to the standard its structure
+              already merits.
+            </p>
+            <div class="schedule" role="table" aria-label="Construction defect schedule">
+              {defects.map((d) => (
+                <div class="schedule__row" role="row">
+                  <div class="schedule__item" role="rowheader">{d.item}</div>
+                  <div class="schedule__finding" role="cell">{d.finding}</div>
+                </div>
+              ))}
+            </div>
+            <p class="report__paragraph report__paragraph--emphasis">
+              None of these findings compromises the structural integrity of the asset. All are
+              recoverable through disciplined rectification.
+            </p>
+          </section>
+        </div>
+
+        <!-- ============ HROK PROPERTY ASSESSMENT ============ -->
+        <div class="report__sections">
+          <section class="report__section reveal">
+            <span class="report__stage-tag">HPOS · 02 Diagnose</span>
+            <h2 class="report__section-heading">HROK Property Assessment</h2>
+            <p class="report__paragraph">
+              Beyond its recoverable defects, the asset holds a set of strengths that are difficult to
+              acquire and expensive to replicate. Each matters not in isolation, but for the commercial
+              proposition it enables.
+            </p>
+            <div class="assets">
+              {strengths.map((s) => (
+                <article class="assets__card reveal">
+                  <h3 class="assets__feature">{s.feature}</h3>
+                  <p class="assets__why">{s.why}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        <!-- ============ MARKET VALIDATION ============ -->
+        <div class="report__sections">
+          <section class="report__section reveal">
+            <span class="report__stage-tag">HPOS · 02 Diagnose</span>
+            <h2 class="report__section-heading">Market Validation</h2>
+            <p class="report__paragraph">
+              The reasoning below reflects HROK’s assessment of the Goba sub-market. It is presented as
+              reasoning, not statistics — no market figures are asserted in advance of formal modelling.
+            </p>
+            <div class="reasoning">
+              <div class="reasoning__item reveal">
+                <h3 class="reasoning__q">Why conventional rental underperforms in Goba</h3>
+                <p class="reasoning__a">
+                  Standard residential letting competes on price in a thin, undifferentiated pool. It
+                  captures little of the value that Angela’s space, privacy and grounds could command, and
+                  leaves the asset earning as a house rather than as a destination.
+                </p>
+              </div>
+              <div class="reasoning__item reveal">
+                <h3 class="reasoning__q">Why density optimisation is inappropriate</h3>
+                <p class="reasoning__a">
+                  Adding units or subdividing would consume the very qualities — space, privacy, garden,
+                  outlook — that give this asset its advantage. Density trades a scarce, high-value
+                  attribute for a commodity one. It is the wrong direction for this property.
+                </p>
+              </div>
+              <div class="reasoning__item reveal">
+                <h3 class="reasoning__q">Why experience-led hospitality better matches the location</h3>
+                <p class="reasoning__a">
+                  Goba’s appeal is space and escape within reach of the city. That aligns naturally with a
+                  curated, experience-led offering rather than dense accommodation. The location’s
+                  strengths and the asset’s strengths point to the same use.
+                </p>
+              </div>
+              <div class="reasoning__item reveal">
+                <h3 class="reasoning__q">Behavioural observations</h3>
+                <p class="reasoning__a">
+                  Families travel long distances for curated experiences. Adults travel for destination
+                  escapes. People already choose Goba specifically for spacious accommodation — demand
+                  that a differentiated, experiential asset is positioned to capture.
+                </p>
+              </div>
+              <div class="reasoning__item reveal">
+                <h3 class="reasoning__q">Market gap &amp; scarcity</h3>
+                <p class="reasoning__a">
+                  There is a scarcity of comparable, experience-led offerings in the immediate market. The
+                  gap is not for more accommodation — it is for a genuine destination. That scarcity is the
+                  commercial opportunity.
+                </p>
+              </div>
+            </div>
+
+            <h3 class="report__subheading">Observed Market Behaviour</h3>
+            <p class="report__paragraph">
+              Families travel significant distances for curated destination experiences. Adults
+              increasingly seek private experiential escapes beyond the city centre. Goba already attracts
+              residents seeking larger homes and greater privacy.
+            </p>
+            <p class="report__paragraph report__paragraph--emphasis">
+              The identified opportunity is not to create demand but to introduce a differentiated
+              hospitality product into an underserved market segment.
+            </p>
+          </section>
+        </div>
+
+        <!-- ============ HIGHEST & BEST USE ANALYSIS ============ -->
+        <div class="report__sections">
+          <section class="report__section reveal">
+            <span class="report__stage-tag">HPOS · 02 Diagnose → 03 Decide</span>
+            <h2 class="report__section-heading">Highest &amp; Best Use Analysis</h2>
+
+            <h3 class="report__subheading">Why conventional residential rental is not recommended</h3>
+            <p class="report__paragraph">
+              Before any operating model is considered, HROK tests the most obvious use — conventional
+              residential leasing — and concludes it is not the Highest &amp; Best Use of this asset.
+            </p>
+            <p class="report__paragraph">
+              Goba’s competitive advantage is space. It is privacy. It is a destination-travel catchment
+              within reach of the city, set in a self-sufficient neighbourhood. Conventional residential
+              leasing does not monetise any of these qualities — it prices the asset as a house, competing
+              in a thin, undifferentiated pool, and leaves its scarcest attributes unrewarded.
+            </p>
+            <p class="report__paragraph report__paragraph--emphasis">
+              It follows that the Highest &amp; Best Use of this property is unlikely to be conventional
+              residential leasing. The asset’s advantages point instead toward a differentiated,
+              experience-led use — which HROK now sets out as two strategic operating models.
+            </p>
+
+            <p class="report__paragraph">
+              Both models are commercially viable. Neither is recommended over the other at this stage —
+              the analysis is deliberately neutral.
+            </p>
+            <div class="models">
+              {models.map((m) => (
+                <article class="models__card reveal">
+                  <span class="models__tag">{m.tag}</span>
+                  <h3 class="models__name">{m.name}</h3>
+                  <p class="models__lead">{m.lead}</p>
+                  <dl class="models__rows">
+                    {m.rows.map((r) => (
+                      <div class="models__row">
+                        <dt>{r.k}</dt>
+                        <dd>{r.v}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </article>
+              ))}
+            </div>
+            <div class="report__neutral reveal">
+              <p class="report__paragraph report__paragraph--emphasis">
+                Both models are commercially viable. Final selection is not a design decision — it depends
+                on the owner. It will be determined by:
+              </p>
+              <ul class="report__factors">
+                {selectionFactors.map((f) => <li>{f}</li>)}
+              </ul>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============ HROK EXPERIENCE STRATEGY ============ -->
+        <div class="report__sections">
+          <section class="report__section reveal">
+            <span class="report__stage-tag">HPOS · 03 Decide</span>
+            <h2 class="report__section-heading">Experience Strategy</h2>
+            <p class="report__paragraph">
+              HROK believes premium hospitality is remembered through experiences rather than
+              accommodation alone.
+            </p>
+            <p class="report__paragraph report__paragraph--emphasis">
+              Every intervention has one objective: to create memorable experiences guests actively wish
+              to recreate and share.
+            </p>
+            <p class="report__paragraph">
+              The matrix below maps each intervention to the memory it creates, the emotion it carries,
+              and the commercial benefit it returns.
+            </p>
+            <div class="matrix-scroll" role="region" aria-label="Experience strategy matrix" tabindex="0">
+              <table class="matrix">
+                <thead>
+                  <tr>
+                    <th scope="col">Feature</th>
+                    <th scope="col">Purpose</th>
+                    <th scope="col">Emotional Outcome</th>
+                    <th scope="col">Memory Created</th>
+                    <th scope="col">Commercial Benefit</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {experience.map((e) => (
+                    <tr>
+                      <th scope="row">{e.feature}</th>
+                      <td>{e.purpose}</td>
+                      <td>{e.emotion}</td>
+                      <td class="matrix__memory">{e.memory}</td>
+                      <td>{e.commercial}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- ============ COMPETITIVE ADVANTAGE ============ -->
+        <aside class="report__advantage reveal" aria-label="Competitive advantage">
+          <span class="eyebrow">HPOS · Decide — Competitive Advantage</span>
+          <p class="report__advantage-statement">{COMPETITIVE_ADVANTAGE}</p>
+        </aside>
+
+        <!-- ============ THE HROK INVESTMENT THESIS ============ -->
+        <div class="report__sections">
+          <section class="report__section reveal">
+            <span class="report__stage-tag">HPOS · 03 Decide</span>
+            <h2 class="report__section-heading">The HROK Investment Thesis</h2>
+            <p class="report__paragraph">
+              The thesis synthesises the HPOS Diagnose stage into the basis for the decision that follows.
+              This recommendation rests on five observations, each carried forward from the diagnostic
+              chapters above. Taken together, they form the intellectual basis of HROK’s position on the
+              asset — evidence first, conclusion second.
+            </p>
+            <ol class="roadmap">
+              <li class="roadmap__step reveal">
+                <span class="roadmap__num data">01</span>
+                <div class="roadmap__body">
+                  <h3 class="roadmap__title">Strong underlying structure</h3>
+                  <p class="roadmap__note">The structural framework is sound and capable of supporting a premium repositioning.</p>
+                </div>
+              </li>
+              <li class="roadmap__step reveal">
+                <span class="roadmap__num data">02</span>
+                <div class="roadmap__body">
+                  <h3 class="roadmap__title">Poor construction execution</h3>
+                  <p class="roadmap__note">Underperformance stems from workmanship, not design — and workmanship is recoverable.</p>
+                </div>
+              </li>
+              <li class="roadmap__step reveal">
+                <span class="roadmap__num data">03</span>
+                <div class="roadmap__body">
+                  <h3 class="roadmap__title">Experience-led opportunity</h3>
+                  <p class="roadmap__note">The asset’s space, privacy and grounds are suited to a curated, experience-led use.</p>
+                </div>
+              </li>
+              <li class="roadmap__step reveal">
+                <span class="roadmap__num data">04</span>
+                <div class="roadmap__body">
+                  <h3 class="roadmap__title">Underserved hospitality niche</h3>
+                  <p class="roadmap__note">The immediate market lacks comparable, differentiated experiential offerings.</p>
+                </div>
+              </li>
+              <li class="roadmap__step reveal">
+                <span class="roadmap__num data">05</span>
+                <div class="roadmap__body">
+                  <h3 class="roadmap__title">Commercial flexibility through multiple operating models</h3>
+                  <p class="roadmap__note">More than one viable operating model exists, preserving optionality for the owner.</p>
+                </div>
+              </li>
+            </ol>
+          </section>
+        </div>
+
+        <!-- ============ HROK EXECUTIVE RECOMMENDATION ============ -->
+        <div class="report__sections">
+          <section class="report__section reveal">
+            <span class="report__stage-tag">HPOS · 03 Decide → 04 Deliver → 05 Drive Performance</span>
+            <h2 class="report__section-heading">HROK Executive Recommendation</h2>
+            <p class="report__paragraph">
+              This recommendation is the output of the HPOS Decide stage, and it appears only after the
+              Discover and Diagnose analysis above. HROK does not, at this stage, recommend a single
+              operating model. HROK recommends a disciplined decision process that recovers the asset,
+              establishes its commercial case on evidence, and only then commits to a direction — carrying
+              through Deliver and Drive Performance.
+            </p>
+            <ol class="roadmap">
+              {roadmap.map((r, i) => (
+                <li class="roadmap__step reveal">
+                  <span class="roadmap__num data">{String(i + 1).padStart(2, '0')}</span>
+                  <div class="roadmap__body">
+                    <h3 class="roadmap__title">{r.step}</h3>
+                    <p class="roadmap__note">{r.note}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        </div>
+
+        <!-- ============ EXECUTIVE RECOMMENDATION PANEL ============ -->
+        <aside class="report__exec-rec reveal" aria-label="Executive recommendation">
+          <span class="eyebrow">Executive Recommendation</span>
+          <p class="report__exec-rec-statement">
+            Recover the asset. Rectify the construction. Reposition for experience.
+          </p>
+          <p class="report__exec-rec-note">
+            A structurally strong property, restored to its merited standard and repositioned toward a
+            curated experiential destination — delivered by HROK Properties to an institutional standard,
+            scoped strictly to the return it will generate. Operating model selection follows commercial
+            feasibility.
+          </p>
+        </aside>
+
+        <!-- ============ FINAL PAGE ============ -->
+        <footer class="report__final reveal">
+          <p class="report__final-quote">Every property tells a story.</p>
+          <p class="report__final-quote">
+            HROK exists to discover the story with the greatest long-term value.
+          </p>
+
+          <blockquote class="report__closing-quote">
+            <p>“People rarely remember buildings.<br />They remember how those buildings made them feel.”</p>
+            <cite>— HROK Property Decision Intelligence™</cite>
+          </blockquote>
+
+          <span class="report__final-mark">HROK Properties · Property Decision Intelligence</span>
+        </footer>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* ---------------------------------------------------------------
+     Angela — Experience Repositioning Report.
+     Inherits the Mary Rhobi / ProjectReport design language; extends
+     it only where the new report class requires new blocks.
+     --------------------------------------------------------------- */
+
+  .report { max-width: var(--container); }
+
+  /* ---- Meta header (matches ProjectReport) ---- */
+  .report__head { max-width: 900px; }
+  .report__title { font-size: var(--text-3xl); margin-top: var(--space-4); }
+  .report__subtitle {
+    margin-top: var(--space-4);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+  }
+  .report__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6) var(--space-8);
+    margin-top: var(--space-7);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--hairline);
+  }
+  .report__meta-item dt {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--space-2);
+  }
+  .report__meta-item dd {
+    font-family: var(--font-serif);
+    font-size: var(--text-md);
+    color: var(--text-primary);
+  }
+
+  /* ---- Classification ---- */
+  .report__classification {
+    margin-top: var(--space-8);
+    padding: clamp(1.5rem, 1rem + 3vw, 2.5rem);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--deep);
+  }
+  .report__classification-lead {
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+    color: var(--text-primary);
+  }
+  .report__classification-lead strong { color: var(--gold); font-weight: 500; }
+  .report__classification-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+    margin-top: var(--space-5);
+  }
+  .report__classification-list li {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    padding: 4px var(--space-4);
+    border-radius: var(--radius-pill);
+  }
+  .report__classification-note {
+    margin-top: var(--space-5);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    max-width: 62ch;
+  }
+
+  /* ---- Generic report sections (matches ProjectReport) ---- */
+  .report__sections {
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+  .report__sections--intro { margin-top: var(--space-9); }
+  .report__sections:not(.report__sections--intro) { margin-top: var(--space-8); }
+  .report__section { max-width: 900px; }
+  .report__section-heading {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-5);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--gold-line);
+  }
+  .report__subheading {
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+    color: var(--gold);
+    margin-bottom: var(--space-4);
+  }
+  /* HPOS stage tag — declares which HPOS (HROK Method™) stage a chapter executes. */
+  .report__stage-tag {
+    display: inline-block;
+    margin-bottom: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--intel);
+  }
+  .report__paragraph + .report__subheading { margin-top: var(--space-7); }
+  .report__kicker {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--space-4);
+  }
+  .report__paragraph {
+    font-size: var(--text-md);
+    line-height: var(--leading-loose);
+    color: var(--text-secondary);
+    max-width: 72ch;
+  }
+  .report__paragraph + .report__paragraph { margin-top: var(--space-4); }
+  .report__paragraph--emphasis { color: var(--text-primary); }
+  .report__paragraph strong { color: var(--text-primary); font-weight: 500; }
+
+  /* HROK Philosophy intro block */
+  .report__section[aria-label='HROK philosophy'] { margin-top: var(--space-9); max-width: 820px; }
+  .report__philosophy-lead {
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+    line-height: var(--leading-normal);
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+  }
+  .report__question {
+    margin: var(--space-5) 0;
+    padding-left: var(--space-6);
+    border-left: 2px solid var(--gold);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+    color: var(--gold);
+  }
+
+  /* Executive Summary brief grid */
+  .report__brief {
+    margin-top: var(--space-6);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .report__brief > div { background: var(--deep); padding: var(--space-5); }
+  .report__brief dt {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: var(--space-2);
+  }
+  .report__brief dd { font-size: var(--text-sm); color: var(--text-secondary); line-height: var(--leading-normal); }
+
+  /* ---- Philosophy pull-quote (matches ProjectReport) ---- */
+  .report__philosophy {
+    max-width: 900px;
+    margin-top: var(--space-8);
+    padding-left: var(--space-6);
+    border-left: 2px solid var(--gold);
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-lg);
+    line-height: var(--leading-normal);
+    color: var(--text-primary);
+  }
+
+  /* ---- Commercial dashboard (matches CommercialDashboard) ---- */
+  .report__block-heading { font-size: var(--text-xl); margin-bottom: var(--space-4); }
+  .report__block-note {
+    max-width: 62ch;
+    margin-bottom: var(--space-6);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+  .report__dashboard { margin-top: var(--space-8); }
+  .dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .dashboard__group {
+    background: var(--deep);
+    padding: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .dashboard__group-heading {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .dashboard__figures { display: flex; flex-direction: column; gap: var(--space-4); }
+  .dashboard__figure {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .dashboard__figure:last-child { border-bottom: 0; padding-bottom: 0; }
+  .dashboard__label {
+    font-size: var(--text-2xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .dashboard__value {
+    font-family: var(--font-serif);
+    font-size: var(--text-lg);
+    color: var(--text-primary);
+    line-height: 1.15;
+  }
+  .dashboard__figure.is-emphasis .dashboard__value { color: var(--gold); }
+  .dashboard__note {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 3px;
+  }
+  /* Pending projection — held until market modelling completes. */
+  .dashboard__figure.is-pending .dashboard__value {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-style: normal;
+    letter-spacing: 0.02em;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    line-height: var(--leading-normal);
+  }
+  .dashboard__figure.is-pending.is-emphasis .dashboard__value { color: var(--caution); }
+
+  /* ---- Executive Observation ---- */
+  .report__observation {
+    margin-top: var(--space-9);
+    padding: clamp(1.5rem, 1rem + 3vw, 2.5rem);
+    border: 1px solid var(--gold-line);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(120% 160% at 0% 0%, var(--gold-glow), transparent 55%),
+      var(--deep);
+  }
+  .report__observation-statement {
+    margin-top: var(--space-4);
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-snug);
+    color: var(--text-primary);
+    max-width: 30ch;
+  }
+  .report__observation-note {
+    margin-top: var(--space-5);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    max-width: 66ch;
+  }
+  .report__observation-note--statement {
+    margin-top: var(--space-5);
+    padding-top: var(--space-5);
+    border-top: 1px solid var(--gold-line);
+    font-size: var(--text-md);
+    line-height: var(--leading-loose);
+    color: var(--text-secondary);
+    max-width: 72ch;
+  }
+
+  /* ---- Construction defect schedule ---- */
+  .schedule {
+    margin-top: var(--space-6);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .schedule__row {
+    display: grid;
+    grid-template-columns: minmax(140px, 220px) 1fr;
+    gap: var(--space-5);
+    padding: var(--space-5) var(--space-6);
+    background: var(--deep);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .schedule__row:last-child { border-bottom: 0; }
+  .schedule__item {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--gold);
+    align-self: start;
+    padding-top: 2px;
+  }
+  .schedule__finding { font-size: var(--text-sm); color: var(--text-secondary); line-height: var(--leading-normal); }
+
+  /* ---- Property strengths grid ---- */
+  .assets {
+    margin-top: var(--space-6);
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-4);
+  }
+  .assets__card {
+    padding: var(--space-5);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    background: var(--deep);
+  }
+  .assets__feature {
+    font-family: var(--font-serif);
+    font-size: var(--text-md);
+    color: var(--gold);
+    margin-bottom: var(--space-3);
+  }
+  .assets__why { font-size: var(--text-sm); color: var(--text-secondary); line-height: var(--leading-normal); }
+
+  /* ---- Market validation reasoning ---- */
+  .reasoning {
+    margin-top: var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+  .reasoning__item {
+    padding-left: var(--space-6);
+    border-left: 1px solid var(--gold-line);
+  }
+  .reasoning__q {
+    font-family: var(--font-serif);
+    font-size: var(--text-md);
+    color: var(--text-primary);
+    margin-bottom: var(--space-3);
+  }
+  .reasoning__a { font-size: var(--text-sm); color: var(--text-secondary); line-height: var(--leading-loose); max-width: 72ch; }
+
+  /* ---- Highest & Best Use — two operating models ---- */
+  .models {
+    margin-top: var(--space-6);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--space-5);
+  }
+  .models__card {
+    padding: clamp(1.5rem, 1rem + 2vw, 2.25rem);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background: var(--deep);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+  .models__tag {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .models__name { font-family: var(--font-serif); font-size: var(--text-xl); color: var(--text-primary); }
+  .models__lead {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-md);
+    color: var(--text-secondary);
+    line-height: var(--leading-normal);
+  }
+  .models__rows { display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-2); }
+  .models__row { display: flex; flex-direction: column; gap: 4px; padding-top: var(--space-4); border-top: 1px solid var(--hairline); }
+  .models__row dt {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+  .models__row dd { font-size: var(--text-sm); color: var(--text-secondary); line-height: var(--leading-normal); }
+
+  .report__neutral { margin-top: var(--space-6); }
+  .report__factors {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-4);
+    margin-top: var(--space-4);
+  }
+  .report__factors li {
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    border: 1px solid var(--border-strong);
+    padding: 6px var(--space-4);
+    border-radius: var(--radius-pill);
+  }
+
+  /* ---- Experience strategy matrix ---- */
+  .matrix-scroll {
+    margin-top: var(--space-6);
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .matrix { width: 100%; border-collapse: collapse; min-width: 940px; }
+  .matrix thead th {
+    text-align: left;
+    padding: var(--space-4) var(--space-5);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--gold);
+    background: var(--navy);
+    border-bottom: 1px solid var(--gold-line);
+    white-space: nowrap;
+  }
+  .matrix tbody tr { border-bottom: 1px solid var(--hairline); background: var(--deep); }
+  .matrix tbody tr:last-child { border-bottom: 0; }
+  .matrix th[scope='row'] {
+    text-align: left;
+    padding: var(--space-4) var(--space-5);
+    font-family: var(--font-serif);
+    font-size: var(--text-md);
+    color: var(--gold);
+    white-space: nowrap;
+    vertical-align: top;
+  }
+  .matrix td {
+    padding: var(--space-4) var(--space-5);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+    line-height: var(--leading-normal);
+    vertical-align: top;
+  }
+  .matrix__memory {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-md);
+    color: var(--text-primary);
+    min-width: 22ch;
+  }
+  /* HPOS methodology map — three columns; narrower than the experience matrix. */
+  .matrix--hpos { min-width: 640px; }
+  .matrix--hpos th[scope='row'] { color: var(--intel); white-space: nowrap; }
+  .matrix__chapters { color: var(--text-secondary); }
+
+  /* ---- Competitive advantage ---- */
+  .report__advantage {
+    margin-top: var(--space-9);
+    padding: clamp(1.75rem, 1rem + 4vw, 3rem);
+    border: 1px solid var(--gold-line);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(140% 180% at 100% 0%, var(--gold-glow), transparent 55%),
+      var(--slate);
+    box-shadow: var(--shadow-gold);
+  }
+  .report__advantage-statement {
+    margin-top: var(--space-4);
+    font-family: var(--font-serif);
+    font-size: var(--text-xl);
+    line-height: var(--leading-normal);
+    color: var(--gold);
+    max-width: 46ch;
+  }
+
+  /* ---- Recommendation roadmap ---- */
+  .roadmap { margin-top: var(--space-6); display: flex; flex-direction: column; gap: 0; counter-reset: none; }
+  .roadmap__step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-5);
+    align-items: baseline;
+    padding: var(--space-5) 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+  .roadmap__step:last-child { border-bottom: 0; }
+  .roadmap__num {
+    font-size: var(--text-lg);
+    color: var(--gold);
+    letter-spacing: 0.02em;
+  }
+  .roadmap__title { font-family: var(--font-serif); font-size: var(--text-lg); color: var(--text-primary); margin-bottom: var(--space-2); }
+  .roadmap__note { font-size: var(--text-sm); color: var(--text-muted); line-height: var(--leading-normal); max-width: 64ch; }
+
+  /* ---- Executive Recommendation panel (matches ProjectReport) ---- */
+  .report__exec-rec {
+    margin-top: var(--space-9);
+    padding: clamp(1.5rem, 1rem + 3vw, 2.5rem);
+    border: 1px solid var(--gold-line);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(120% 160% at 0% 0%, var(--gold-glow), transparent 55%),
+      var(--deep);
+  }
+  .report__exec-rec-statement {
+    margin-top: var(--space-4);
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    line-height: var(--leading-snug);
+    color: var(--gold);
+    max-width: 28ch;
+  }
+  .report__exec-rec-note {
+    margin-top: var(--space-5);
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    max-width: 66ch;
+  }
+
+  /* ---- Final page ---- */
+  .report__final {
+    margin-top: var(--space-10);
+    padding-top: var(--space-8);
+    border-top: 1px solid var(--gold-line);
+    text-align: center;
+  }
+  .report__final-quote {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-xl);
+    line-height: var(--leading-snug);
+    color: var(--text-primary);
+    max-width: 30ch;
+    margin-inline: auto;
+  }
+  .report__final-quote + .report__final-quote { margin-top: var(--space-3); color: var(--gold); }
+  .report__closing-quote {
+    max-width: 44ch;
+    margin: var(--space-8) auto 0;
+    padding-top: var(--space-7);
+    border-top: 1px solid var(--gold-line);
+  }
+  .report__closing-quote p {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: var(--text-2xl);
+    line-height: var(--leading-snug);
+    color: var(--gold);
+  }
+  .report__closing-quote cite {
+    display: block;
+    margin-top: var(--space-5);
+    font-family: var(--font-mono);
+    font-style: normal;
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .report__final-mark {
+    display: block;
+    margin-top: var(--space-7);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    color: var(--text-faint);
+  }
+
+  @media (max-width: 620px) {
+    .schedule__row { grid-template-columns: 1fr; gap: var(--space-2); }
+    .roadmap__step { grid-template-columns: 1fr; gap: var(--space-2); }
+  }
+</style>

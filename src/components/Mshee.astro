@@ -1,0 +1,30 @@
+---
+/**
+ * MSHEE Mortgage Intelligence — connects every valuation to real
+ * financing pathways. Thin wrapper over the shared PlatformFeature
+ * layout (visual on the left); anchor for the future Mortgage
+ * Calculator and financing modules.
+ */
+import PlatformFeature from '@components/PlatformFeature.astro';
+
+const capabilities = [
+  'Finances the strategy the decision defines',
+  'Tracks revenue, occupancy, yield and ROI',
+  'Cash-flow and portfolio performance monitoring',
+  'Turns a decision into measurable long-term value',
+];
+---
+
+<PlatformFeature
+  id="mshee"
+  accent="gold"
+  background="void-abyss"
+  reverse
+  eyebrow="MSHEE · The Performance Engine"
+  heading="Finance the strategy. <em>Measure the return.</em>"
+  lede="Once the highest-value decision is set, MSHEE makes it real — connecting the decision to capital, then measuring performance over the life of the asset. It is how a decision becomes a measured return."
+  capabilities={capabilities}
+  cta={{ href: '/#contact', label: 'Model the financing' }}
+  futureNote="Modules in roadmap · Mortgage Calculator · Lender Network · Portfolio Dashboard"
+  image={{ src: '/images/platform/mshee-console.svg', alt: 'MSHEE performance console showing revenue, occupancy, yield and ROI', width: 720, height: 560 }}
+/>

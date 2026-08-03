@@ -1,63 +1,75 @@
-# HROK Properties — Website
+# HROK Properties — v2
 
-Standalone marketing + intelligence site for **HROK Properties**, a property
-performance and asset optimization company (AXVORI land intelligence · MSHEE
-mortgage intelligence).
+Digital headquarters for **HROK Properties Limited** (Dar es Salaam, Tanzania) —
+a **property performance company** that helps owners and investors discover the
+highest-value strategy for every asset through evidence-based analysis and
+disciplined execution. A clean, modular Astro application built as long-term
+infrastructure, not a throwaway marketing page.
 
-This repository was extracted from the HROK Holdings monorepo as an independent
-project using the **static passthrough** strategy: the entire experience is a
-single self-contained document with inline CSS/JS and embedded imagery, so it is
-preserved with 100% fidelity and served verbatim.
+**Positioning & methodology are documented internally in
+[`docs/HROK_METHOD.md`](docs/HROK_METHOD.md)** — the source of truth for the
+HROK philosophy, the five-stage Method, and the **HROK Decision Framework™**
+(AXVORI → Highest & Best Use ← MSHEE). Read it before changing site copy.
 
-## Architecture
+## Principles
 
-- **Astro** (`output: 'static'`) purely as a build/deploy wrapper.
-- The whole site is [`public/index.html`](public/index.html). Astro copies
-  `public/` into `dist/` byte-for-byte with **zero processing**, guaranteeing the
-  design, animations, responsiveness, and functionality are identical to source.
-- There is **no `src/pages/`** — `public/index.html` owns the root route `/`.
-  Adding a page route would collide with it.
+- **Component-driven.** Every homepage section is its own `.astro` component with
+  its own scoped CSS and (where needed) scoped JS. Reorder/add/remove sections by
+  editing `src/pages/index.astro` alone.
+- **Data-driven & independently editable.** Section content lives in typed modules
+  under `src/data/` — edit copy, services, opportunities and case studies without
+  touching markup.
+- **Design tokens.** The entire visual language (colour, type, spacing, motion)
+  is defined once in `src/styles/tokens.css`. Change the brand globally from one
+  file.
+- **Assets are real files.** No inlined images and no single giant HTML file.
+  Imagery lives under `public/images/**` as separate, lazy-loaded assets.
+- **Performance & SEO first.** Static output, `display=swap` fonts, lazy images,
+  prefetch, canonical + Open Graph + JSON-LD structured data on every page.
+- **Accessible.** Skip link, semantic landmarks, focus-visible styles, reduced-
+  motion support, labelled form controls.
 
-### External runtime dependencies (third-party CDNs)
+## Structure
 
-The document loads these from the network at runtime (unchanged from source):
+```
+src/
+  layouts/     BaseLayout.astro         — <head>, SEO, chrome, slots
+  components/  Navigation, Hero, About, CoreServices, FeaturedOpportunities,
+               WhyHrok, Axvori, Mshee, Syndication, InvestorRelations,
+               Contact, Footer, + primitives (Button, SectionHeader, StatBlock,
+               Logo, CaseStudyCard)
+  pages/       index.astro, case-studies.astro, 404.astro
+  styles/      tokens.css, global.css
+  data/        site, services, opportunities, whyHrok, caseStudies (typed)
+  lib/         seo.ts (titles, canonical, JSON-LD)
+  utils/       reveal.ts (scroll-reveal enhancement)
+public/
+  images/  logos/  icons/  videos/
+```
 
-- Google Fonts — Cormorant Garamond, DM Sans, Space Mono
-- Chart.js `4.4.1` (cdnjs)
-- SheetJS / xlsx `0.18.5` (cdnjs)
-
-> **Known, out-of-scope:** the AXVORI chat posts directly to
-> `api.anthropic.com` from the browser without auth and will not function until a
-> server-side proxy + API key are added. This is a **separate workstream** and is
-> intentionally untouched by this extraction.
-
-## Local development
+## Commands
 
 ```bash
 npm install
-npm run dev        # serves public/index.html at http://localhost:4321/
+npm run dev       # local dev server
+npm run build     # static build → dist/
+npm run preview   # serve the build
+npm run check     # type + template diagnostics
 ```
 
-Production build + local verification of the real output:
+## Future modules (architected to plug in)
 
-```bash
-npm run build      # writes dist/index.html (byte-for-byte copy of public/index.html)
-npm run preview    # serves dist/
-```
+AXVORI GIS · Land valuation · Property search · Listings · CRM · Investor
+Dashboard · Syndication Portal · Mortgage Calculator · Title Intelligence ·
+Market Analytics. Each attaches as a route/section or a scoped `server` island
+via an adapter — no rewrite of the marketing site required. The AXVORI and MSHEE
+sections are the anchors for their respective product modules.
 
-## Deployment
+## Notes
 
-Target platform: **Vercel** (framework preset: Astro; build `astro build`; output
-`dist`). See [`vercel.json`](vercel.json).
-
-- **Canonical domain:** `hrokproperties.com`
-- `hrokproperties.co.tz` is intended to redirect to the canonical domain at the
-  platform level (configure in Vercel domains).
-
-## Notes / open items
-
-- The in-page contact block still displays `hrokproperties.co.tz` (email + website
-  link). This is preserved as authored; update to `.com` only as a deliberate
-  content decision.
-- Gateway link "← Return to HROK Holdings" is hardcoded to
-  `https://hrokholdings.com`.
+- The previous **Before & After renovation gallery** was intentionally removed
+  from the homepage; transformation projects now live on **`/case-studies`**.
+- The contact form is endpoint-agnostic — wire a Formspree/custom/serverless
+  endpoint in `src/components/Contact.astro`'s scoped script when ready.
+- Placeholder imagery is provided as branded SVGs; replace with compressed
+  photography in `public/images/**` using the same paths.

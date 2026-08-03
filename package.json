@@ -1,15 +1,17 @@
 {
-  "name": "hrok-properties-website",
-  "version": "0.1.0",
+  "name": "hrok-properties-v2",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
-  "description": "HROK Properties — standalone property performance & asset optimization site (AXVORI · MSHEE). Static passthrough extraction from HROK Holdings.",
+  "description": "HROK Properties v2 — institutional real estate intelligence, investment & asset optimisation platform. Modular Astro application.",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
+    "postbuild": "node scripts/generate-sitemap.mjs",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "sync": "astro sync"
   },
   "dependencies": {
     "astro": "^4.15.0"

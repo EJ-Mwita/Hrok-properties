@@ -1,0 +1,81 @@
+---
+/**
+ * Button — the single call-to-action primitive. Renders an <a> when
+ * given `href`, otherwise a <button>. Variants: primary (gold),
+ * ghost (outlined), link (inline arrow).
+ */
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'ghost' | 'link';
+  type?: 'button' | 'submit';
+  external?: boolean;
+  class?: string;
+}
+const { href, variant = 'primary', type = 'button', external = false, class: extra } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const rel = external ? 'noopener noreferrer' : undefined;
+const target = external ? '_blank' : undefined;
+---
+
+<Tag
+  class:list={['btn', `btn--${variant}`, extra]}
+  href={href}
+  type={href ? undefined : type}
+  rel={rel}
+  target={target}
+>
+  <span class="btn__label"><slot /></span>
+  {variant !== 'primary' && <span class="btn__arrow" aria-hidden="true">→</span>}
+</Tag>
+
+<style>
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    letter-spacing: var(--tracking-wide);
+    text-transform: uppercase;
+    padding: var(--space-4) var(--space-6);
+    border-radius: var(--radius-sm);
+    transition:
+      background var(--duration-base) var(--ease-out),
+      color var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+  }
+  .btn--primary {
+    background: var(--gold);
+    color: var(--text-on-gold);
+    box-shadow: var(--shadow-gold);
+  }
+  .btn--primary:hover {
+    background: var(--gold-bright);
+  }
+  .btn--ghost {
+    border: 1px solid var(--gold-line);
+    color: var(--text-primary);
+  }
+  .btn--ghost:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .btn--link {
+    padding: 0;
+    color: var(--gold);
+  }
+  .btn--link:hover {
+    transform: none;
+    color: var(--gold-bright);
+  }
+  .btn__arrow {
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+  .btn:hover .btn__arrow {
+    transform: translateX(4px);
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+/**
+ * StatBlock — a row of headline metrics. Reusable anywhere a set of
+ * figures needs the institutional data treatment.
+ */
+import type { Metric } from '@data/whyHrok';
+interface Props {
+  metrics: Metric[];
+}
+const { metrics } = Astro.props;
+---
+
+<dl class="stats">
+  {metrics.map((m, i) => (
+    <div class:list={['stat', 'reveal', `reveal-delay-${Math.min(i, 3)}`]}>
+      <dt class="stat__value data">{m.value}{m.suffix && <span class="stat__suffix">{m.suffix}</span>}</dt>
+      <dd class="stat__label">{m.label}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .stat {
+    background: var(--abyss);
+    padding: var(--space-6) var(--space-5);
+  }
+  .stat__value {
+    font-family: var(--font-serif);
+    font-size: var(--text-2xl);
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat__suffix {
+    font-size: 0.6em;
+    color: var(--gold-dim);
+  }
+  .stat__label {
+    margin-top: var(--space-3);
+    font-size: var(--text-xs);
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    line-height: var(--leading-snug);
+  }
+</style>
