@@ -58,6 +58,19 @@ export type ProjectEvidence = {
   groups: EvidenceGroup[];
 };
 
+/**
+ * Attributed voices on the project — Founder Perspective and Client
+ * Testimonial. The portrait and the quote each carry a `supplied` flag;
+ * where false, a labelled placeholder renders so the layout is stable
+ * until the authenticated asset / text is provided. No quote is ever
+ * fabricated — placeholder copy only until supplied.
+ */
+export type Portrait = { src: string; alt: string; supplied: boolean };
+export type Quote = { text: string; attribution: string; role?: string; supplied: boolean };
+export type VoiceVideo = { src: string; caption: string; supplied: boolean };
+export type FounderPerspective = { portrait: Portrait; quote: Quote; walkthrough?: VoiceVideo };
+export type ClientTestimonial = { portrait: Portrait; quote: Quote };
+
 export type CaseStudy = {
   slug: string;
   title: string;
@@ -82,6 +95,8 @@ export type CaseStudy = {
   report?: ReportSection[];
   dashboard?: DashboardGroup[];
   evidence?: ProjectEvidence;
+  founderPerspective?: FounderPerspective;
+  testimonial?: ClientTestimonial;
 };
 
 const maryRhobi: CaseStudy = {
@@ -204,8 +219,8 @@ const maryRhobi: CaseStudy = {
   evidence: {
     groups: [
       {
-        label: 'Original Asset',
-        note: 'The residence as acquired, prior to optimisation.',
+        label: 'Before',
+        note: 'The residence as acquired, prior to transformation.',
         items: [
           {
             kind: 'photo',
@@ -226,7 +241,33 @@ const maryRhobi: CaseStudy = {
         ],
       },
       {
-        label: 'Optimised Asset',
+        label: 'Construction / Transformation',
+        note: 'The residence mid-transformation, during structural works.',
+        items: [
+          {
+            kind: 'photo',
+            caption: 'Structural works underway',
+            src: '/images/case-studies/mary-rhobi/construction-01.jpg',
+            alt: 'The Mikocheni B residence during transformation, with new blockwork being raised',
+            supplied: true,
+          },
+          {
+            kind: 'photo',
+            caption: 'Reconfiguration in progress',
+            src: '/images/case-studies/mary-rhobi/construction-02.jpg',
+            alt: 'Renovation works in progress at the Mikocheni B residence, a new opening being formed',
+            supplied: true,
+          },
+          {
+            kind: 'video',
+            caption: 'Transformation-phase walkthrough',
+            src: '/videos/mary-rhobi/construction-walkthrough.mp4',
+            supplied: true,
+          },
+        ],
+      },
+      {
+        label: 'Final Result',
         note: 'The completed, repositioned asset.',
         items: [
           {
@@ -238,9 +279,16 @@ const maryRhobi: CaseStudy = {
           },
           {
             kind: 'photo',
-            caption: 'Completed interior photograph',
+            caption: 'Completed kitchen',
             src: '/images/case-studies/mary-rhobi/optimised-interior.jpg',
-            alt: 'The completed, professionally finished interior of the Mary Rhobi residence',
+            alt: 'The completed, professionally finished kitchen of the Mikocheni B residence',
+            supplied: true,
+          },
+          {
+            kind: 'photo',
+            caption: 'Completed living space',
+            src: '/images/case-studies/mary-rhobi/optimised-living.jpg',
+            alt: 'A furnished, completed apartment living room in the optimised Mikocheni B residence',
             supplied: true,
           },
           {
@@ -252,6 +300,42 @@ const maryRhobi: CaseStudy = {
         ],
       },
     ],
+  },
+  // Founder Perspective — portrait and quote to be supplied and attributed
+  // by HROK. No quote is fabricated; a labelled placeholder renders until
+  // the authenticated portrait and words are provided.
+  founderPerspective: {
+    portrait: {
+      src: '/images/case-studies/mary-rhobi/founder-portrait.jpg',
+      alt: 'Emmanuel Mwita, HROK co-founder, on site during the Mikocheni B transformation',
+      supplied: true,
+    },
+    quote: {
+      text: '',
+      attribution: 'Emmanuel Mwita',
+      role: 'Co-Founder & Executive Director, HROK',
+      supplied: false,
+    },
+    walkthrough: {
+      src: '/videos/mary-rhobi/founder-walkthrough.mp4',
+      caption: 'Founder walkthrough of the completed asset',
+      supplied: true,
+    },
+  },
+  // Client Testimonial — the client is the known Mary Rhobi; the testimonial
+  // words and client photograph are to be supplied. Placeholder until then.
+  testimonial: {
+    portrait: {
+      src: '/images/case-studies/mary-rhobi/client-portrait.jpg',
+      alt: 'Mary Rhobi, HROK Properties client',
+      supplied: false,
+    },
+    quote: {
+      text: '',
+      attribution: 'Mary Rhobi',
+      role: 'UK Diaspora Property Owner',
+      supplied: false,
+    },
   },
 };
 

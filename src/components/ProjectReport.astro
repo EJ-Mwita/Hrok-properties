@@ -13,6 +13,7 @@
  */
 import CommercialDashboard from '@components/CommercialDashboard.astro';
 import ProjectEvidence from '@components/ProjectEvidence.astro';
+import ProjectVoices from '@components/ProjectVoices.astro';
 import type { CaseStudy } from '@data/caseStudies';
 
 interface Props {
@@ -98,6 +99,12 @@ const PHILOSOPHY =
   {study.evidence && (
     <section class="report__evidence" aria-label="Project evidence">
       <ProjectEvidence evidence={study.evidence} />
+    </section>
+  )}
+
+  {(study.founderPerspective || study.testimonial) && (
+    <section class="report__voices" aria-label="Perspectives">
+      <ProjectVoices founder={study.founderPerspective} testimonial={study.testimonial} />
     </section>
   )}
 </article>
@@ -203,4 +210,5 @@ const PHILOSOPHY =
   }
 
   .report__evidence { margin-top: var(--space-9); }
+  .report__voices { margin-top: var(--space-9); }
 </style>
